@@ -49,7 +49,7 @@ class CursoHebreoApp {
 
     async verificarAutenticacion() {
         localStorage.removeItem('usuarioActual');localStorage.removeItem('autenticado');
-        try{const ready=await window.VPS_SUPABASE_READY;await ready.client.auth.signOut();}catch(e){console.warn('Sesión pendiente de iniciar:',e.message);}
+        try{const ready=await window.VPS_SUPABASE_READY;/* Se conserva la sesión persistente; la identidad se vuelve a validar al entrar. */}catch(e){console.warn('Sesión pendiente de iniciar:',e.message);}
         this.mostrarLogin();
     }
 
@@ -169,7 +169,8 @@ class CursoHebreoApp {
         }
     }
 
-    logout() {
+    async logout() {
+        await window.vpsSupabase?.auth.signOut();
         localStorage.removeItem('usuarioActual');
         localStorage.removeItem('autenticado');
         this.usuarioActual = null;
