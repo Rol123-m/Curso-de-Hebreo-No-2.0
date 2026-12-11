@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Hebreo Bíblico · Audio Quiz</title>
+    <style>
+        /* ===== VARIABLES Y RESET ===== */
+        :root {
+            --primary-dark: #1e3a4d;
+            --primary-medium: #2c5a73;
+            --primary-light: #4a7b94;
+            --secondary-dark: #8b6f4c;
+            --secondary-medium: #b5946e;
+            --secondary-light: #d4b68a;
+            --accent-warm: #c9775e;
+            --accent-gold: #e6b422;
+            --bg-light: #fdfbf7;
+            --bg-soft: #f5efe7;
+            --bg-card: #ffffff;
+            --text-dark: #1e3a4d;
+            --text-soft: #4a4a4a;
+            --text-light: #6b6b6b;
+            --success: #2e7d5e;
+            --success-light: #e3f2e9;
+            --error: #b13e3e;
+            --error-light: #fee9e9;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.2);
+            --shadow-inset: inset 0 -2px 5px rgba(180, 140, 80, 0.1);
+            --border-radius-sm: 12px;
+            --border-radius-md: 24px;
+            --border-radius-lg: 32px;
+            --border-radius-xl: 40px;
+            --border-radius-full: 9999px;
+            --font-serif: 'Times New Roman', 'SBL Hebrew', 'Ezra SIL', 'Cardo', 'Georgia', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(145deg, #1e3a4d 0%, #2c5a73 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL ===== */
+        .game-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .game-container {
+            background: var(--bg-light);
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-lg), 0 0 0 1px rgba(201, 168, 124, 0.3);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== HEADER ===== */
+        .game-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-medium);
+        }
+
+        .game-header h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-header h1 span {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: var(--secondary-light);
+            font-weight: 300;
+        }
+
+        .game-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            font-style: italic;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== SELECTOR DE SEMANA ===== */
+        .week-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            padding: 1.5rem 1rem;
+            background: var(--bg-soft);
+            border-bottom: 2px solid var(--secondary-light);
+        }
+
+        .week-btn {
+            background: white;
+            border: 2px solid var(--secondary-medium);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            flex: 0 1 auto;
+            min-width: 90px;
+        }
+
+        .week-btn:hover {
+            background: var(--secondary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .week-btn.active {
+            background: var(--primary-medium);
+            border-color: var(--primary-dark);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .week-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--primary-dark);
+        }
+
+        /* ===== PANEL DE ESTADÍSTICAS ===== */
+        .stats-panel {
+            background: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-bottom: 2px solid var(--secondary-light);
+        }
+
+        .stats-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .score-badge::before {
+            content: "🎧";
+            font-size: 1.2rem;
+        }
+
+        .progress-badge {
+            background: var(--bg-soft);
+            color: var(--text-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 500;
+            border: 1px solid var(--secondary-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .progress-badge::before {
+            content: "📚";
+            font-size: 1.1rem;
+        }
+
+        .reset-btn {
+            background: var(--accent-warm);
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: var(--border-radius-full);
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #9b5a42;
+            transition: all 0.1s ease;
+            border: 1px solid #ffd8b0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .reset-btn::before {
+            content: "↺";
+            font-size: 1.2rem;
+        }
+
+        .reset-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #9b5a42;
+        }
+
+        /* ===== TARJETA DE PREGUNTA ===== */
+        .question-card {
+            background: var(--bg-card);
+            padding: 2rem 1.5rem;
+            margin: 1.5rem;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md), var(--shadow-inset);
+            border: 2px solid var(--secondary-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary-medium), var(--accent-warm));
+        }
+
+        /* ===== REPRODUCTOR DE AUDIO ===== */
+        .audio-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, var(--bg-soft), #ffffff);
+            border-radius: var(--border-radius-lg);
+            border: 2px dashed var(--secondary-medium);
+        }
+
+        .audio-instruction {
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .audio-player-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .big-audio-btn {
+            background: linear-gradient(145deg, var(--primary-medium), var(--primary-dark));
+            border: 4px solid var(--secondary-medium);
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 10px 0 var(--primary-dark), 0 10px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .big-audio-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(145deg, var(--primary-light), var(--primary-medium));
+        }
+
+        .big-audio-btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 var(--primary-dark), 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .audio-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            height: 40px;
+        }
+
+        .wave-bar {
+            width: 6px;
+            height: 20px;
+            background: var(--primary-medium);
+            border-radius: 10px;
+            animation: wave 1s infinite ease-in-out;
+        }
+
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; height: 30px; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 40px; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; height: 30px; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; height: 20px; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); background: var(--primary-light); }
+            50% { transform: scaleY(1.2); background: var(--secondary-medium); }
+        }
+
+        .play-hint {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-style: italic;
+            background: var(--bg-soft);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            display: inline-block;
+        }
+
+        /* ===== OPCIONES DE RESPUESTA ===== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid var(--secondary-medium);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem 0.5rem;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 500;
+            font-family: var(--font-serif);
+            direction: rtl;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 0 var(--secondary-dark);
+            text-align: center;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--secondary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 var(--secondary-dark);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 var(--secondary-dark);
+        }
+
+        .option-btn.correct {
+            background: var(--success);
+            border-color: #1b4b3b;
+            color: white;
+            box-shadow: 0 4px 0 #1b4b3b;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-btn.incorrect {
+            background: var(--error);
+            border-color: #7a2c2c;
+            color: white;
+            box-shadow: 0 4px 0 #7a2c2c;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-btn:disabled {
+            opacity: 0.9;
+            cursor: not-allowed;
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 var(--secondary-dark);
+        }
+
+        /* ===== FEEDBACK ===== */
+        .feedback-area {
+            margin: 1.5rem 0 1rem;
+            text-align: center;
+        }
+
+        .feedback-message {
+            font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 500;
+            display: inline-block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback-message.correct {
+            background: var(--success-light);
+            color: var(--success);
+            border: 2px solid var(--success);
+        }
+
+        .feedback-message.incorrect {
+            background: var(--error-light);
+            color: var(--error);
+            border: 2px solid var(--error);
+        }
+
+        /* ===== CONTROLES INFERIORES ===== */
+        .game-footer {
+            padding: 0 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, var(--primary-medium), var(--primary-dark));
+            color: white;
+            border: none;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            padding: 0.8rem 3rem;
+            border-radius: var(--border-radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--primary-dark);
+            transition: all 0.1s ease;
+            border: 1px solid var(--secondary-light);
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .next-btn::after {
+            content: "→";
+            font-size: 1.6rem;
+        }
+
+        .next-btn:active:not(:disabled) {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 var(--primary-dark);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .small-audio-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--bg-soft);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-full);
+            border: 1px solid var(--secondary-medium);
+        }
+
+        .small-audio-btn {
+            background: white;
+            border: 2px solid var(--secondary-medium);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .small-audio-btn:hover {
+            background: var(--secondary-light);
+            transform: scale(1.05);
+        }
+
+        .small-audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-note {
+            text-align: center;
+            padding: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* ===== RESPONSIVE EXTRA ===== */
+        @media (max-width: 600px) {
+            .game-container {
+                border-radius: var(--border-radius-lg);
+            }
+            
+            .game-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stats-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats-left {
+                justify-content: center;
+            }
+            
+            .reset-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-card {
+                padding: 1.5rem 1rem;
+                margin: 1rem;
+            }
+            
+            .big-audio-btn {
+                width: 100px;
+                height: 100px;
+                font-size: 3rem;
+            }
+            
+            .next-btn {
+                min-width: 200px;
+                font-size: 1.3rem;
+            }
+            
+            .week-btn {
+                min-width: 70px;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .score-badge, .progress-badge {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .week-btn {
+                min-width: 60px;
+                font-size: 0.8rem;
+            }
+            
+            .option-btn {
+                font-size: 1.8rem;
+                padding: 1.2rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <!-- Header -->
+            <div class="game-header">
+                <h1>שְׁמַע <span>· Audio Quiz</span></h1>
+                <div class="game-subtitle">Escucha la palabra · Elige la correcta en hebreo</div>
+            </div>
+
+            <!-- Selector de semana -->
+            <div class="week-selector" id="weekSelector">
+ <button class="week-btn" data-week="week3">Semana 3</button>
+            <button class="week-btn active" data-week="week4">Semana 4</button>
+            <button class="week-btn" data-week="week5">Semana 5</button>
+            <button class="week-btn" data-week="week6">Semana 6</button>
+            <button class="week-btn" data-week="week7">Semana 7</button>
+            <button class="week-btn" data-week="week8">Semana 8</button>
+            <button class="week-btn" data-week="week9">Semana 9</button>
+            <button class="week-btn" data-week="week10">Semana 10</button>
+            <button class="week-btn" data-week="week11">Semana 11</button>
+            <button class="week-btn" data-week="week12">Semana 12</button>
+            <button class="week-btn" data-week="week13">Semana 13</button>
+            <button class="week-btn" data-week="week14">Semana 14</button>
+            <button class="week-btn" data-week="week15">Semana 15</button>
+            <button class="week-btn" data-week="week16">Semana 16</button>
+            <button class="week-btn" data-week="week17">Semana 17</button>
+            <button class="week-btn" data-week="week18">Semana 18</button>
+            <button class="week-btn" data-week="week19">Semana 19</button>
+            <button class="week-btn" data-week="week20">Semana 20</button>
+            <button class="week-btn" data-week="week21">Semana 21</button>
+            <button class="week-btn" data-week="week22">Semana 22</button>
+            <button class="week-btn" data-week="week23">Semana 23</button>
+            <button class="week-btn" data-week="week24">Semana 24</button>
+            <button class="week-btn" data-week="week25">Semana 25</button>
+            <button class="week-btn" data-week="week26">Semana 26</button>
+            <button class="week-btn" data-week="week27">Semana 27</button>
+            <button class="week-btn" data-week="week28">Semana 28</button>
+            <button class="week-btn" data-week="week29">Semana 29</button>
+            <button class="week-btn" data-week="week30">Semana 30</button>
+            <button class="week-btn" data-week="week31">Semana 31</button>
+            <button class="week-btn" data-week="week32">Semana 32</button>
+            <button class="week-btn" data-week="week33">Semana 33</button>
+            <button class="week-btn" data-week="week34">Semana 34</button>
+            <button class="week-btn" data-week="week35">Semana 35</button>
+            <button class="week-btn" data-week="week36">Semana 36</button>
+            </div>
+
+            <!-- Panel de estadísticas -->
+            <div class="stats-panel">
+                <div class="stats-left">
+                    <div class="score-badge" id="scoreDisplay">0/0</div>
+                    <div class="progress-badge" id="progressDisplay">Pregunta 0/0</div>
+                </div>
+                <button class="reset-btn" id="resetBtn">Reiniciar semana</button>
+            </div>
+
+            <!-- Tarjeta de pregunta -->
+            <div class="question-card">
+                <!-- Sección de audio (sin palabra visible) -->
+                <div class="audio-section">
+                    <div class="audio-instruction">🎧 ¿Qué palabra escuchaste?</div>
+                    <div class="audio-player-container">
+                        <button class="big-audio-btn" id="bigAudioBtn">🔊</button>
+                        <div class="audio-wave">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <div class="play-hint">Haz clic en el botón para escuchar</div>
+                    </div>
+                </div>
+
+                <!-- Opciones de respuesta (en hebreo) -->
+                <div class="options-grid" id="optionsContainer">
+                    <!-- Se generan dinámicamente -->
+                </div>
+
+                <!-- Feedback -->
+                <div class="feedback-area">
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                </div>
+            </div>
+
+            <!-- Controles inferiores -->
+            <div class="game-footer">
+                <div class="action-buttons">
+                    <button class="next-btn" id="nextBtn" disabled>Siguiente</button>
+                </div>
+                
+                <div class="small-audio-control">
+                    <span class="audio-hint">🔊 Repetir audio:</span>
+                    <button class="small-audio-btn" id="smallAudioBtn">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            ✦ Escucha atentamente · 4 opciones en hebreo · 1 correcta ✦
+        </div>
+    </div>
+
+    <script>
+        // ==================== VOCABULARIO COMPLETO (Semanas 3-8) ====================
+        const vocabData = {
+            week3: [
+                { hebrew: "אָדָם", translit: "ʾādām", meaning: "hombre, humanidad, Adán", freq: 562 },
+                { hebrew: "אֶרֶץ", translit: "ʾereṣ", meaning: "tierra, suelo, país", freq: 2505 },
+                { hebrew: "אֱלֹהִים", translit: "ʾĕlōhîm", meaning: "Dios, dioses", freq: 2602 },
+                { hebrew: "אָב", translit: "ʾāḇ", meaning: "padre, antepasado", freq: 1211 },
+                { hebrew: "אֵל", translit: "ʾēl", meaning: "Dios, dios", freq: 317 },
+                { hebrew: "בֵּן", translit: "bēn", meaning: "hijo", freq: 4941 },
+                { hebrew: "בַּיִת", translit: "bayiṯ", meaning: "casa, hogar", freq: 2047 },
+                { hebrew: "דָּבָר", translit: "dāḇār", meaning: "palabra, asunto, cosa", freq: 1454 },
+                { hebrew: "יוֹם", translit: "yôm", meaning: "día", freq: 2301 },
+                { hebrew: "יִשְׂרָאֵל", translit: "yiśrāʾēl", meaning: "Israel", freq: 2507 },
+                { hebrew: "יְרוּשָׁלַיִם", translit: "yərûšālayim", meaning: "Jerusalén", freq: 643 },
+                { hebrew: "יְהוָה", translit: "YHWH", meaning: "Yahweh, SEÑOR", freq: 6828 },
+                { hebrew: "מִצְרַיִם", translit: "miṣrayim", meaning: "Egipto", freq: 682 },
+                { hebrew: "מֹשֶׁה", translit: "mōšeh", meaning: "Moisés", freq: 766 },
+                { hebrew: "מֶלֶךְ", translit: "melek", meaning: "rey, gobernante", freq: 2530 },
+                { hebrew: "סוּס", translit: "sûs", meaning: "caballo", freq: 138 },
+                { hebrew: "עֶבֶד", translit: "ʿeḇeḏ", meaning: "siervo, esclavo", freq: 803 },
+                { hebrew: "פַּרְעֹה", translit: "parʿōh", meaning: "Faraón", freq: 274 },
+                { hebrew: "שָׁנָה", translit: "šānāh", meaning: "año", freq: 878 },
+                { hebrew: "שֵׁם", translit: "šēm", meaning: "nombre, reputación", freq: 864 }
+            ],
+            week4: [
+                { hebrew: "אָב", translit: "ʾāv", meaning: "padre, antepasado", freq: 1211 },
+                { hebrew: "אָדוֹן", translit: "ʾādōn", meaning: "señor, amo", freq: 774 },
+                { hebrew: "אָח", translit: "ʾāḥ", meaning: "hermano", freq: 629 },
+                { hebrew: "אִישׁ", translit: "ʾîš", meaning: "hombre, esposo", freq: 2198 },
+                { hebrew: "אִשָּׁה", translit: "ʾiššāh", meaning: "mujer, esposa", freq: 779 },
+                { hebrew: "בַּת", translit: "baṯ", meaning: "hija", freq: 603 },
+                { hebrew: "גּוֹי", translit: "gôy", meaning: "nación, pueblo", freq: 567 },
+                { hebrew: "דֶּרֶךְ", translit: "dérek", meaning: "camino, viaje", freq: 712 },
+                { hebrew: "הַר", translit: "har", meaning: "monte, montaña", freq: 558 },
+                { hebrew: "כֹּהֵן", translit: "kōhēn", meaning: "sacerdote", freq: 750 },
+                { hebrew: "לֵב", translit: "lēv", meaning: "corazón, mente", freq: 586 },
+                { hebrew: "מַיִם", translit: "máyim", meaning: "agua", freq: 586 },
+                { hebrew: "נֶפֶשׁ", translit: "néfeš", meaning: "alma, vida", freq: 757 },
+                { hebrew: "נָבִיא", translit: "nāvîʾ", meaning: "profeta", freq: 317 },
+                { hebrew: "סֵפֶר", translit: "séfer", meaning: "libro, rollo", freq: 191 },
+                { hebrew: "עַיִן", translit: "ʿáyin", meaning: "ojo, manantial", freq: 900 },
+                { hebrew: "עִיר", translit: "ʿîr", meaning: "ciudad, pueblo", freq: 1095 },
+                { hebrew: "צָבָא", translit: "ṣāvāʾ", meaning: "ejército, hueste", freq: 487 },
+                { hebrew: "קוֹל", translit: "qôl", meaning: "voz, sonido", freq: 505 },
+                { hebrew: "רֹאשׁ", translit: "rōʾš", meaning: "cabeza, jefe", freq: 600 },
+                { hebrew: "תּוֹרָה", translit: "tôrāh", meaning: "ley, instrucción", freq: 223 }
+            ],
+            week5: [
+                { hebrew: "אֵשׁ", translit: "ʾēš", meaning: "fuego", freq: 376 },
+                { hebrew: "הֵיכָל", translit: "hêkhāl", meaning: "templo, palacio", freq: 80 },
+                { hebrew: "וְ", translit: "v-", meaning: "y, pero, entonces", freq: 50524 },
+                { hebrew: "זָהָב", translit: "zāhāv", meaning: "oro", freq: 392 },
+                { hebrew: "חֶרֶב", translit: "ḥéreḇ", meaning: "espada", freq: 413 },
+                { hebrew: "חַי", translit: "ḥay", meaning: "vivo, viviente", freq: 254 },
+                { hebrew: "חַיִּים", translit: "ḥayyîm", meaning: "vida", freq: 140 },
+                { hebrew: "יֶלֶד", translit: "yéleḏ", meaning: "niño, muchacho", freq: 89 },
+                { hebrew: "יָם", translit: "yām", meaning: "mar", freq: 396 },
+                { hebrew: "כֶּסֶף", translit: "késef", meaning: "plata, dinero", freq: 403 },
+                { hebrew: "כֹּה", translit: "kōh", meaning: "así, aquí", freq: 577 },
+                { hebrew: "מָקוֹם", translit: "māqôm", meaning: "lugar, sitio", freq: 401 },
+                { hebrew: "מִשְׁפָּט", translit: "mišpāṭ", meaning: "juicio, ley", freq: 425 },
+                { hebrew: "מִזְבֵּחַ", translit: "mizbēªḥ", meaning: "altar", freq: 403 },
+                { hebrew: "נְאֻם", translit: "nəʾum", meaning: "declaración, oráculo", freq: 376 },
+                { hebrew: "עוֹלָם", translit: "ʿôlām", meaning: "eternidad, antiguo", freq: 439 },
+                { hebrew: "עָנָן", translit: "ʿānān", meaning: "nube", freq: 87 },
+                { hebrew: "רוּחַ", translit: "rûªḥ", meaning: "espíritu, viento", freq: 378 },
+                { hebrew: "שַׂר", translit: "śar", meaning: "príncipe, oficial", freq: 421 },
+                { hebrew: "שַׁעַר", translit: "šáʿar", meaning: "puerta, portal", freq: 373 },
+                { hebrew: "שָׁמַיִם", translit: "šāmayim", meaning: "cielo, cielos", freq: 421 }
+            ],
+            week6: [
+                { hebrew: "אַחַר", translit: "'aḥar", meaning: "después de, detrás", freq: 718 },
+                { hebrew: "אֵת", translit: "'ēt", meaning: "con, junto a", freq: 890 },
+                { hebrew: "אֵת (2)", translit: "'ēt", meaning: "marcador objeto directo", freq: 10978 },
+                { hebrew: "אֶל", translit: "'el", meaning: "a, hacia", freq: 5518 },
+                { hebrew: "בֵּין", translit: "bên", meaning: "entre", freq: 409 },
+                { hebrew: "בְּ", translit: "bᵉ", meaning: "en, con, por", freq: 15559 },
+                { hebrew: "בְּתוֹךְ", translit: "bᵉtôk", meaning: "en medio de", freq: 420 },
+                { hebrew: "חָכְמָה", translit: "ḥåkmâ", meaning: "sabiduría", freq: 153 },
+                { hebrew: "כְּ", translit: "kᵉ", meaning: "como, según", freq: 3053 },
+                { hebrew: "כֹּל", translit: "kōl", meaning: "todo, cada", freq: 5415 },
+                { hebrew: "לִפְנֵי", translit: "lip̄nê", meaning: "delante de, ante", freq: 1102 },
+                { hebrew: "לְ", translit: "lᵉ", meaning: "a, para", freq: 20321 },
+                { hebrew: "לְמַעַן", translit: "lᵉmá'an", meaning: "a causa de", freq: 272 },
+                { hebrew: "מִן", translit: "min", meaning: "de, desde", freq: 7592 },
+                { hebrew: "מִצְוָה", translit: "miṣvâ", meaning: "mandamiento", freq: 184 },
+                { hebrew: "מַעַל", translit: "má'al", meaning: "arriba, encima", freq: 140 },
+                { hebrew: "עַד", translit: "'ad", meaning: "hasta, mientras", freq: 1263 },
+                { hebrew: "עַל", translit: "'al", meaning: "sobre, acerca de", freq: 5777 },
+                { hebrew: "עִם", translit: "'im", meaning: "con", freq: 1048 },
+                { hebrew: "פֶּה", translit: "peh", meaning: "boca, abertura", freq: 498 },
+                { hebrew: "שָׂדֶה", translit: "śādeh", meaning: "campo", freq: 329 },
+                { hebrew: "תַּחַת", translit: "táḥat", meaning: "debajo de", freq: 510 }
+            ],
+            week7: [
+                { hebrew: "אֶחָד", translit: "'eḥāḏ", meaning: "uno", freq: 976 },
+                { hebrew: "גָּדוֹל", translit: "gāḏôl", meaning: "grande, importante", freq: 527 },
+                { hebrew: "דַּל", translit: "dal", meaning: "pobre, débil, necesitado", freq: 48 },
+                { hebrew: "זָקֵן", translit: "zāqēn", meaning: "viejo, anciano; (sust.) anciano", freq: 180 },
+                { hebrew: "חָכָם", translit: "ḥāḵām", meaning: "sabio, hábil, experimentado", freq: 138 },
+                { hebrew: "טוֹב", translit: "ṭôḇ", meaning: "bueno, agradable", freq: 535 },
+                { hebrew: "יָפֶה", translit: "yāp̄eh", meaning: "hermoso, bello", freq: 43 },
+                { hebrew: "יָשָׁר", translit: "yāšār", meaning: "recto, justo, derecho", freq: 119 },
+                { hebrew: "כֵּן", translit: "kēn", meaning: "así, de este modo; לָכֵן por tanto", freq: 741 },
+                { hebrew: "מְאֹד", translit: "mə'ōḏ", meaning: "mucho, en gran manera, muy", freq: 300 },
+                { hebrew: "מְעַט", translit: "mə'aṭ", meaning: "poco, unos pocos", freq: 101 },
+                { hebrew: "עַתָּה", translit: "'attāh", meaning: "ahora", freq: 435 },
+                { hebrew: "צַדִּיק", translit: "ṣadîq", meaning: "justo, recto, inocente", freq: 206 },
+                { hebrew: "קֹדֶשׁ", translit: "qōḏeš", meaning: "santidad, cosa sagrada", freq: 470 },
+                { hebrew: "קָדוֹשׁ", translit: "qāḏôš", meaning: "santo, apartado", freq: 117 },
+                { hebrew: "קָטֹן", translit: "qāṭōn", meaning: "pequeño, joven, insignificante", freq: 74 },
+                { hebrew: "קָרוֹב", translit: "qārôḇ", meaning: "cercano, próximo", freq: 75 },
+                { hebrew: "קָשֶׁה", translit: "qāšeh", meaning: "difícil, duro, severo", freq: 36 },
+                { hebrew: "רָחוֹק", translit: "rāḥôq", meaning: "distante, lejano", freq: 84 },
+                { hebrew: "רַב", translit: "raḇ", meaning: "mucho, grande, numeroso", freq: 419 },
+                { hebrew: "רַע", translit: "ra'", meaning: "malo, malvado, perverso", freq: 312 },
+                { hebrew: "רָשָׁע", translit: "rāšā'", meaning: "malvado, culpable, impío", freq: 264 },
+                { hebrew: "שִׁיר", translit: "šîr", meaning: "canción, canto", freq: 78 }
+            ],
+            week8: [
+                { hebrew: "אֹהֶל", translit: "'ōhel", meaning: "tienda, tabernáculo", freq: 348 },
+                { hebrew: "אַחֵר", translit: "'aḥēr", meaning: "otro, diferente, extranjero", freq: 166 },
+                { hebrew: "אֵיךְ", translit: "'êḵ", meaning: "¿cómo?", freq: 61 },
+                { hebrew: "אֶלֶף", translit: "'élef", meaning: "mil", freq: 496 },
+                { hebrew: "אֲשֶׁר", translit: "'ăšer", meaning: "que, quien, cual; cuando, como", freq: 5503 },
+                { hebrew: "בְּהֵמָה", translit: "bəhēmâ", meaning: "animal, bestia, ganado", freq: 190 },
+                { hebrew: "גַּם", translit: "gam", meaning: "también, incluso", freq: 769 },
+                { hebrew: "דָּם", translit: "dām", meaning: "sangre", freq: 361 },
+                { hebrew: "הֲ", translit: "ha-", meaning: "partícula interrogativa", freq: 664 },
+                { hebrew: "טָהוֹר", translit: "ṭāhôr", meaning: "limpio, puro", freq: 96 },
+                { hebrew: "כִּי", translit: "kî", meaning: "que, porque; sino; ciertamente", freq: 4487 },
+                { hebrew: "כְּסִיל", translit: "kəsîl", meaning: "necio, insensato", freq: 70 },
+                { hebrew: "לָמָּה", translit: "lāmmâ", meaning: "¿por qué?", freq: 178 },
+                { hebrew: "מָה", translit: "mâ", meaning: "¿qué?", freq: 571 },
+                { hebrew: "מַדּוּעַ", translit: "maddûa'", meaning: "¿por qué?", freq: 72 },
+                { hebrew: "מִי", translit: "mî", meaning: "¿quién?", freq: 424 },
+                { hebrew: "עָנִי", translit: "'ānî", meaning: "pobre, humilde, afligido", freq: 80 },
+                { hebrew: "שֶׁמֶן", translit: "šémen", meaning: "aceite, grasa", freq: 193 },
+                { hebrew: "שֹׁפֵט", translit: "šōfēṭ", meaning: "juez, el que juzga", freq: 68 }
+            ],
+
+            week9: [
+                     { hebrew: "אַיִן", translit: "'ayin", meaning: "no hay, no existe", freq: 782 },
+                     { hebrew: "אַף", translit: "'af", meaning: "nariz, ira", freq: 276 },
+                     { hebrew: "בֹּקֶר", translit: "bóqer", meaning: "mañana", freq: 214 },
+                     { hebrew: "בָּקָר", translit: "baqár", meaning: "ganado, vacas", freq: 183 },
+                     { hebrew: "בְּרָכָה", translit: "berajáh", meaning: "bendición", freq: 69 },
+                     { hebrew: "הֵן", translit: "hen", meaning: "he aquí, si", freq: 64 },
+                     { hebrew: "הִנֵּה", translit: "hinné", meaning: "¡he aquí!", freq: 1009 },
+                     { hebrew: "חַטָּאת", translit: "jatát", meaning: "pecado, ofrenda por el pecado", freq: 296 },
+                     { hebrew: "יֵשׁ", translit: "yesh", meaning: "hay, existe", freq: 217 },
+                     { hebrew: "כָּבוֹד", translit: "kavód", meaning: "gloria, honor", freq: 200 },
+                     { hebrew: "כְּלִי", translit: "kelí", meaning: "vasija, utensilio, arma", freq: 325 },
+                     { hebrew: "לֶחֶם", translit: "léjem", meaning: "pan, alimento", freq: 296 }
+                        ],
+
+                        week10: [
+    { hebrew: "אֶבֶן", translit: "even", meaning: "piedra", freq: 0 },
+    { hebrew: "אֲדָמָה", translit: "adamá", meaning: "suelo, tierra", freq: 0 },
+    { hebrew: "אֹיֵב", translit: "oyév", meaning: "enemigo", freq: 0 },
+    { hebrew: "בָּשָׂר", translit: "basár", meaning: "carne, piel", freq: 0 },
+    { hebrew: "בְּרִית", translit: "berít", meaning: "pacto, alianza", freq: 0 },
+    { hebrew: "גְּבוּל", translit: "gvúl", meaning: "frontera, territorio", freq: 0 },
+    { hebrew: "חַיִל", translit: "jáyil", meaning: "fuerza, riqueza, ejército", freq: 0 },
+    { hebrew: "חֶסֶד", translit: "jésed", meaning: "misericordia, fidelidad, amor leal", freq: 0 },
+    { hebrew: "חֹדֶשׁ", translit: "jódesh", meaning: "mes, luna nueva", freq: 0 },
+    { hebrew: "יָד", translit: "yad", meaning: "mano, poder", freq: 0 },
+    { hebrew: "מָוֶת", translit: "mávet", meaning: "muerte", freq: 0 },
+    { hebrew: "מַטֶּה", translit: "matté", meaning: "vara, tribu", freq: 0 },
+    { hebrew: "מִדְבָּר", translit: "midbár", meaning: "desierto", freq: 0 },
+    { hebrew: "עוֹד", translit: "od", meaning: "aún, todavía", freq: 0 },
+    { hebrew: "עֵת", translit: "et", meaning: "tiempo", freq: 0 },
+    { hebrew: "עֹלָה", translit: "olá", meaning: "holocausto, ofrenda quemada", freq: 0 },
+    { hebrew: "פָּנִים", translit: "paním", meaning: "rostro", freq: 0 },
+    { hebrew: "צֹאן", translit: "tzón", meaning: "rebaño (ovejas y cabras)", freq: 0 },
+    { hebrew: "רֶגֶל", translit: "réguel", meaning: "pie", freq: 0 }
+],
+week11: [
+    { hebrew: "אָמָּה", translit: "ammah", meaning: "codo, antebrazo (medida de longitud)", freq: 0 },
+    { hebrew: "אֵם", translit: "em", meaning: "madre", freq: 0 },
+    { hebrew: "בֶּגֶד", translit: "beged", meaning: "vestido, prenda, vestidura", freq: 0 },
+    { hebrew: "זֶרַע", translit: "zera", meaning: "semilla, descendencia, simiente", freq: 0 },
+    { hebrew: "חָצֵר", translit: "chatzer", meaning: "patio, atrio, aldea", freq: 0 },
+    { hebrew: "לַיְלָה", translit: "laylah", meaning: "noche", freq: 0 },
+    { hebrew: "לָכֵן", translit: "lachen", meaning: "por tanto, por eso", freq: 0 },
+    { hebrew: "מוֹעֵד", translit: "mo'ed", meaning: "tiempo señalado (fiesta), lugar de reunión", freq: 0 },
+    { hebrew: "מַחֲנֶה", translit: "machaneh", meaning: "campamento, ejército", freq: 0 },
+    { hebrew: "מַלְאָךְ", translit: "mal'aj", meaning: "mensajero, ángel", freq: 0 },
+    { hebrew: "מַעֲשֶׂה", translit: "ma'aseh", meaning: "obra, hecho, labor", freq: 0 },
+    { hebrew: "נַעַר", translit: "na'ar", meaning: "joven, muchacho, siervo", freq: 0 },
+    { hebrew: "נַחֲלָה", translit: "nachalah", meaning: "heredad, posesión, propiedad", freq: 0 },
+    { hebrew: "עָוֹן", translit: "avon", meaning: "iniquidad, culpa, transgresión", freq: 0 },
+    { hebrew: "קֶרֶב", translit: "kerev", meaning: "interior, entrañas; en medio de", freq: 0 },
+    { hebrew: "רַק", translit: "rak", meaning: "solamente, sin embargo, pero", freq: 0 },
+    { hebrew: "שָׁלוֹם", translit: "shalom", meaning: "paz, bienestar, integridad, salvación", freq: 0 },
+    { hebrew: "שָׁם", translit: "sham", meaning: "allí, allá, entonces", freq: 0 },
+    { hebrew: "תָּמִיד", translit: "tamid", meaning: "continuamente, siempre", freq: 0 }
+],
+week12: [
+    { hebrew: "אָכַל", translit: "ajal", meaning: "comer, consumir", freq: 820 },
+    { hebrew: "אָמַר", translit: "amar", meaning: "decir, mencionar, pensar", freq: 5316 },
+    { hebrew: "הָלַךְ", translit: "halaj", meaning: "ir, caminar, morir", freq: 1554 },
+    { hebrew: "הָיָה", translit: "hayah", meaning: "ser, llegar a ser, acontecer", freq: 3576 },
+    { hebrew: "יָצָא", translit: "yatsa", meaning: "salir, salir fuera", freq: 1076 },
+    { hebrew: "יָשַׁב", translit: "yashav", meaning: "sentarse, morar, habitar", freq: 1088 },
+    { hebrew: "נָתַן", translit: "natan", meaning: "dar, poner, colocar", freq: 2014 },
+    { hebrew: "עָשָׂה", translit: "asah", meaning: "hacer, fabricar, crear", freq: 2632 },
+    { hebrew: "רָאָה", translit: "ra'ah", meaning: "ver, percibir, entender", freq: 1311 },
+    { hebrew: "שָׁמַע", translit: "shama", meaning: "oír, escuchar, entender, obedecer", freq: 1165 },
+    { hebrew: "אָרוֹן", translit: "arón", meaning: "arca, cofre, ataúd", freq: 202 },
+    { hebrew: "מִנְחָה", translit: "minjáh", meaning: "ofrenda, presente, tributo", freq: 211 },
+    { hebrew: "שַׁבָּת", translit: "shabbát", meaning: "sábado, período de reposo", freq: 111 },
+    { hebrew: "אַךְ", translit: "aj", meaning: "solo, ciertamente, sin embargo", freq: 161 },
+    { hebrew: "אַל", translit: "al", meaning: "no, no (prohibitivo)", freq: 729 },
+    { hebrew: "אִם", translit: "im", meaning: "si", freq: 1070 },
+    { hebrew: "לֹא", translit: "lo", meaning: "no, no", freq: 5189 }
+],
+ week13: [
+    { hebrew: "בָּרַךְ", translit: "baráj", meaning: "bendecir", freq: 327 },
+    { hebrew: "זָכַר", translit: "zajár", meaning: "recordar, mencionar", freq: 235 },
+    { hebrew: "זָקֵן", translit: "zakén", meaning: "envejecer, ser/volverse viejo", freq: 26 },
+    { hebrew: "חָזַק", translit: "jazák", meaning: "ser/volverse fuerte, animarse", freq: 290 },
+    { hebrew: "יָדַע", translit: "yadá", meaning: "conocer, entender", freq: 956 },
+    { hebrew: "כָּבֵד", translit: "kavéd", meaning: "ser pesado, ser honrado", freq: 114 },
+    { hebrew: "כָּתַב", translit: "katáv", meaning: "escribir, registrar", freq: 225 },
+    { hebrew: "מָלֵא", translit: "malé", meaning: "estar lleno, llenar", freq: 252 },
+    { hebrew: "מָלַךְ", translit: "maláj", meaning: "llegar a ser rey, reinar", freq: 350 },
+    { hebrew: "מָצָא", translit: "matsá", meaning: "encontrar, alcanzar, obtener", freq: 457 },
+    { hebrew: "פָּקַד", translit: "pakád", meaning: "atender, visitar, nombrar, contar", freq: 304 },
+    { hebrew: "שָׁכַב", translit: "shajáv", meaning: "acostarse, tener relaciones sexuales", freq: 213 },
+    { hebrew: "שָׁלַח", translit: "shaláj", meaning: "enviar, extender la mano", freq: 854 },
+    { hebrew: "שָׁמַר", translit: "shamár", meaning: "vigilar, guardar, observar, proteger", freq: 469 }
+],
+week14: [
+    { hebrew: "עָמַד", translit: "amád", meaning: "estar de pie, pararse", freq: 524 },
+    { hebrew: "בָּחַר", translit: "bajár", meaning: "elegir, escoger", freq: 152 },
+    { hebrew: "שָׁמַע", translit: "shamá", meaning: "oír, escuchar, obedecer", freq: 1165 },
+    { hebrew: "לָקַח", translit: "lakáj", meaning: "tomar, recibir", freq: 965 },
+    { hebrew: "מָצָא", translit: "matsá", meaning: "encontrar, alcanzar, obtener", freq: 457 },
+    { hebrew: "בָּנָה", translit: "banáh", meaning: "edificar, construir", freq: 380 },
+    { hebrew: "עָשָׂה", translit: "asáh", meaning: "hacer, fabricar, crear", freq: 2632 },
+    { hebrew: "רָאָה", translit: "ra'áh", meaning: "ver, percibir", freq: 1311 },
+    { hebrew: "קָרָא", translit: "kará", meaning: "llamar, proclamar, leer", freq: 739 },
+    { hebrew: "סָבַב", translit: "saváv", meaning: "rodear, dar vuelta", freq: 158 },
+    { hebrew: "קוּם", translit: "kum", meaning: "levantarse, ponerse de pie", freq: 627 },
+    { hebrew: "שׁוּב", translit: "shuv", meaning: "volver, regresar", freq: 1075 },
+    { hebrew: "נָתַן", translit: "natán", meaning: "dar, poner, colocar", freq: 2014 },
+    { hebrew: "הָיָה", translit: "hayáh", meaning: "ser, llegar a ser, acontecer", freq: 3576 },
+    { hebrew: "עָלָה", translit: "aláh", meaning: "subir, ascender", freq: 890 },
+    { hebrew: "יָרַד", translit: "yarád", meaning: "bajar, descender", freq: 380 }
+],
+
+week15: [
+    // Verbos
+    { hebrew: "חָיָה", translit: "jayáh", meaning: "vivir, estar vivo, revivir", freq: 282 },
+    { hebrew: "יָכֹל", translit: "yajól", meaning: "poder, ser capaz, prevalecer", freq: 193 },
+    { hebrew: "כָּרַת", translit: "karát", meaning: "cortar, talar, hacer un pacto", freq: 289 },
+    { hebrew: "סוּר", translit: "sur", meaning: "apartarse, desviarse, salirse", freq: 298 },
+    { hebrew: "עָבַד", translit: "avád", meaning: "trabajar, servir, esforzarse, cultivar", freq: 289 },
+    { hebrew: "עָנָה", translit: "anáh", meaning: "responder, contestar, testificar", freq: 316 },
+    // Nombres
+    { hebrew: "אֵל", translit: "él", meaning: "carnero, líder; (adj.) poderoso", freq: 171 },
+    { hebrew: "גִּבּוֹר", translit: "gibór", meaning: "poderoso, valiente, héroe", freq: 160 },
+    { hebrew: "זֶבַח", translit: "zéváj", meaning: "sacrificio", freq: 162 },
+    { hebrew: "צְדָקָה", translit: "tsedakáh", meaning: "justicia, acto justo, rectitud", freq: 159 },
+    { hebrew: "צָפוֹן", translit: "tzafón", meaning: "norte, del norte", freq: 153 },
+    { hebrew: "מִזְבֵּחַ", translit: "mizbéaj", meaning: "altar", freq: 402 },
+    // Partículas
+    { hebrew: "אָז", translit: "az", meaning: "entonces, desde, antes", freq: 141 },
+    { hebrew: "גַּם", translit: "gam", meaning: "también, ciertamente, incluso", freq: 133 },
+    { hebrew: "פֶּן", translit: "pen", meaning: "no sea que, para que no", freq: 133 }
+],
+
+
+week16: [
+    // Verbos
+    { hebrew: "בָּחַר", translit: "bajár", meaning: "elegir, escoger", freq: 152 },
+    { hebrew: "שָׁלַח", translit: "shaláj", meaning: "enviar, extender la mano", freq: 854 },
+    { hebrew: "מָצָא", translit: "matsá", meaning: "encontrar, alcanzar", freq: 457 },
+    { hebrew: "בָּנָה", translit: "banáh", meaning: "edificar, construir", freq: 380 },
+    { hebrew: "גָּאַל", translit: "gaál", meaning: "redimir, liberar, actuar como pariente", freq: 104 },
+    { hebrew: "חָטָא", translit: "jatá", meaning: "errar, pecar, cometer pecado", freq: 240 },
+    { hebrew: "יָסַף", translit: "yasáf", meaning: "añadir, continuar", freq: 213 },
+    { hebrew: "נָפַל", translit: "nafál", meaning: "caer", freq: 434 },
+    { hebrew: "עָמַד", translit: "amád", meaning: "estar de pie, pararse", freq: 524 },
+    { hebrew: "קוּם", translit: "kum", meaning: "levantarse, ponerse de pie", freq: 627 },
+    { hebrew: "שִׂים", translit: "sim", meaning: "poner, colocar", freq: 588 },
+    { hebrew: "בּוֹא", translit: "bo", meaning: "entrar, venir", freq: 2578 },
+    { hebrew: "אָמַר", translit: "amár", meaning: "decir, mencionar, pensar", freq: 5316 },
+    { hebrew: "אָכַל", translit: "ajál", meaning: "comer, consumir", freq: 820 },
+    { hebrew: "לָקַח", translit: "lakáj", meaning: "tomar, recibir", freq: 965 },
+    { hebrew: "הָלַךְ", translit: "haláj", meaning: "ir, caminar", freq: 1554 },
+    { hebrew: "נָתַן", translit: "natán", meaning: "dar", freq: 2014 },
+    { hebrew: "רָאָה", translit: "ra'áh", meaning: "ver", freq: 1311 },
+    { hebrew: "הָיָה", translit: "hayáh", meaning: "ser", freq: 3576 },
+    // Sustantivos
+    { hebrew: "כַּף", translit: "kaf", meaning: "mano, palma, planta del pie", freq: 195 },
+    { hebrew: "רֵעַ", translit: "réa", meaning: "amigo, compañero, vecino", freq: 188 },
+    { hebrew: "נֶגֶד", translit: "néged", meaning: "enfrente de, delante de", freq: 151 }
+],
+
+
+week17: [
+    // Verbos
+    { hebrew: "אָבַד", translit: "avád", meaning: "perecer, desaparecer, perderse", freq: 185 },
+    { hebrew: "אָהַב", translit: "aháv", meaning: "amar", freq: 217 },
+    { hebrew: "אָסַף", translit: "asáf", meaning: "reunir, recoger, quitar, destruir", freq: 200 },
+    { hebrew: "בָּעַר", translit: "baár", meaning: "quemar, consumir", freq: 60 },
+    { hebrew: "גָּלָה", translit: "galáh", meaning: "descubrir, revelar, destapar", freq: 187 },
+    { hebrew: "זָכַךְ", translit: "zajáj", meaning: "ser limpio, ser puro", freq: 94 },
+    { hebrew: "כָּלָה", translit: "kaláh", meaning: "ser completo, terminarse, llegar al fin", freq: 207 },
+    { hebrew: "רוּם", translit: "rum", meaning: "ser alto, ser exaltado, levantarse", freq: 197 },
+    { hebrew: "שָׁפַט", translit: "shafát", meaning: "juzgar, decidir", freq: 204 },
+    // Sustantivos
+    { hebrew: "אֱמֶת", translit: "emét", meaning: "verdad, fidelidad", freq: 127 },
+    { hebrew: "כִּסֵּא", translit: "kisé", meaning: "asiento, silla, trono", freq: 135 },
+    { hebrew: "מִסְפָּר", translit: "mispár", meaning: "número", freq: 134 },
+    { hebrew: "עֶשֶׂר", translit: "éser", meaning: "diez", freq: 492 },
+    { hebrew: "יֵשַׁב", translit: "yéshev", meaning: "sol", freq: 134 }
+],
+
+week18: [
+    // Verbos
+    { hebrew: "בָּחַר", translit: "bajár", meaning: "elegir, probar, examinar", freq: 172 },
+    { hebrew: "בִּין", translit: "bín", meaning: "entender, percibir, considerar", freq: 171 },
+    { hebrew: "דָּרַשׁ", translit: "darásh", meaning: "buscar, inquirir, investigar, pedir", freq: 165 },
+    { hebrew: "הָרַג", translit: "harág", meaning: "matar, asesinar", freq: 167 },
+    { hebrew: "חָפֵץ", translit: "jaféts", meaning: "deleitarse en, desear, estar dispuesto", freq: 74 },
+    { hebrew: "טוֹב", translit: "tov", meaning: "ser bueno, ser agradable, ir bien", freq: 44 },
+    { hebrew: "קָדַשׁ", translit: "kadásh", meaning: "ser santo, apartado o consagrado", freq: 171 },
+    { hebrew: "רָעָה", translit: "ra'áh", meaning: "pastorear, cuidar rebaños, apacentar", freq: 167 },
+    { hebrew: "שָׁאַל", translit: "sha'ál", meaning: "preguntar, inquirir, solicitar, demandar", freq: 176 },
+    // Nombres
+    { hebrew: "בַּעַל", translit: "bá'al", meaning: "dueño, amo, esposo, Baal", freq: 161 },
+    { hebrew: "שֵׁבֶט", translit: "shévet", meaning: "vara, bastón, cetro, tribu", freq: 190 },
+    // Partículas
+    { hebrew: "בְּעַד", translit: "be'ad", meaning: "detrás de, a través de", freq: 104 },
+    { hebrew: "יַעַן", translit: "yá'an", meaning: "a causa de, por razón de", freq: 100 },
+    { hebrew: "נָא", translit: "na", meaning: "por favor, ahora (partícula de ruego)", freq: 405 }
+],
+
+week19: [
+    // Verbos
+    { hebrew: "", translit: "", meaning: "", freq: 0 }
+],
+
+week20: [
+    // Verbos
+    { hebrew: "אָחַז", translit: "ajáz", meaning: "asir, agarrar, tomar", freq: 63 },
+    { hebrew: "טָמֵא", translit: "tamé", meaning: "ser(se) impuro, contaminarse", freq: 162 },
+    { hebrew: "יָצַר", translit: "yatsár", meaning: "formar, dar forma, crear", freq: 63 },
+    { hebrew: "נוּס", translit: "nus", meaning: "huir, escapar", freq: 160 },
+    { hebrew: "נָגַע", translit: "nagá", meaning: "tocar, alcanzar, golpear", freq: 150 },
+    { hebrew: "סָבַב", translit: "saváv", meaning: "girar, rodear, cercar", freq: 163 },
+    { hebrew: "סָפַר", translit: "safár", meaning: "contar, enumerar, relatar", freq: 107 },
+    { hebrew: "שָׂמַח", translit: "samáj", meaning: "alegrarse, regocijarse, estar contento", freq: 156 },
+    { hebrew: "שָׁבַר", translit: "shavár", meaning: "romper, hacer pedazos, quebrantar", freq: 148 },
+    // Sustantivos
+    { hebrew: "יַחַד", translit: "yájad", meaning: "juntos, a la vez, unidos", freq: 96 },
+    { hebrew: "יַחְדָּו", translit: "yajdáv", meaning: "juntos, al mismo tiempo", freq: 46 },
+    { hebrew: "יַיִן", translit: "yáyin", meaning: "vino", freq: 141 },
+    { hebrew: "עֲבֹדָה", translit: "avodá", meaning: "trabajo, labor, servicio, adoración", freq: 145 },
+    { hebrew: "עֵדָה", translit: "edá", meaning: "congregación, asamblea", freq: 171 },
+    // Partículas
+    { hebrew: "לְבִלְתִּי", translit: "leviltí", meaning: "para que no, excepto (con Infinitivo)", freq: 112 }
+],
+
+week21: [
+    // Verbos
+    { hebrew: "זָבַח", translit: "zaváj", meaning: "matar para sacrificio, sacrificar", freq: 134 },
+    { hebrew: "חָנָה", translit: "janá", meaning: "acampar, asentar campamento, sitiar", freq: 143 },
+    { hebrew: "נוּחַ", translit: "núaj", meaning: "descansar, reposar, asentarse", freq: 140 },
+    { hebrew: "נָסַע", translit: "nasá", meaning: "partir, viajar, emprender marcha", freq: 146 },
+    { hebrew: "פָּנָה", translit: "paná", meaning: "volverse, girar, apartarse", freq: 134 },
+    { hebrew: "פָּתַח", translit: "patáj", meaning: "abrir, desatar, comenzar", freq: 136 },
+    { hebrew: "רָדַף", translit: "radáf", meaning: "perseguir, seguir, acosar", freq: 144 },
+    { hebrew: "שָׂנֵא", translit: "sané", meaning: "odiar, aborrecer, ser enemigo", freq: 148 },
+    { hebrew: "שָׁאַר", translit: "sha'ár", meaning: "quedar, sobrar, sobrevivir", freq: 133 },
+    // Sustantivos
+    { hebrew: "בָּמָה", translit: "bamá", meaning: "lugar alto, santuario en colina", freq: 106 },
+    { hebrew: "חֻקָּה", translit: "juká", meaning: "estatuto, decreto, ordenanza", freq: 104 },
+    { hebrew: "חֻקֹּת", translit: "jukót", meaning: "estatutos, decretos (plural)", freq: 104 },
+    { hebrew: "מִימִין", translit: "mimín", meaning: "a la derecha, al sur", freq: 141 },
+    { hebrew: "מִשְׁכָּן", translit: "mishkán", meaning: "tabernáculo, morada, habitación", freq: 139 },
+    { hebrew: "נַחַל", translit: "nájal", meaning: "arroyo, torrente, valle", freq: 137 },
+    // Adjetivos
+    { hebrew: "רָעֵב", translit: "ra'év", meaning: "hambriento, necesidad de comida", freq: 101 },
+    { hebrew: "רָעָב", translit: "ra'áv", meaning: "hambre, escasez, hambruna", freq: 101 }
+],
+
+week22: [
+    // Verbos
+    { hebrew: "אָרַר", translit: "arár", meaning: "maldecir", freq: 64 },
+    { hebrew: "בּוֹשׁ", translit: "bosh", meaning: "ser avergonzado", freq: 125 },
+    { hebrew: "גָּדַל", translit: "gadál", meaning: "crecer, ser grande, ser importante", freq: 117 },
+    { hebrew: "חָשַׁב", translit: "jasháv", meaning: "pensar, considerar, planear, estimar", freq: 124 },
+    { hebrew: "יָטַב", translit: "yatáv", meaning: "estar bien, ser agradable", freq: 117 },
+    { hebrew: "לָכַד", translit: "lajád", meaning: "tomar, capturar, atrapar, asir", freq: 121 },
+    { hebrew: "נָגַשׁ", translit: "nagásh", meaning: "acercarse, llegar, aproximarse", freq: 125 },
+    { hebrew: "קָבַץ", translit: "kaváts", meaning: "recoger, reunir, juntar", freq: 127 },
+    { hebrew: "קָבַר", translit: "kavár", meaning: "enterrar, sepultar", freq: 133 },
+    { hebrew: "שָׁכַן", translit: "shaján", meaning: "establecerse, morar, habitar", freq: 130 },
+    { hebrew: "שָׁפַךְ", translit: "shafáj", meaning: "derramar, verter", freq: 117 },
+    // Sustantivos
+    { hebrew: "חוֹמָה", translit: "jomá", meaning: "muro, muralla", freq: 133 },
+    { hebrew: "חֹק", translit: "joq", meaning: "estatuto, porción señalada", freq: 131 },
+    { hebrew: "כֶּבֶשׂ", translit: "kéves", meaning: "cordero, oveja", freq: 107 }
+],
+
+week23: [
+    // Sustantivos
+    { hebrew: "אוֹר", translit: "or", meaning: "luz, luz del día, resplandor", freq: 120 },
+    { hebrew: "בְּכוֹר", translit: "bejór", meaning: "primogénito", freq: 120 },
+    { hebrew: "חֵמָה", translit: "jemá", meaning: "ira, furor, veneno", freq: 125 },
+    { hebrew: "חֲצִי", translit: "jetsí", meaning: "mitad, medio", freq: 125 },
+    { hebrew: "כֹּחַ", translit: "kóaj", meaning: "fuerza, poder", freq: 126 },
+    { hebrew: "נְחֹשֶׁת", translit: "nejóshet", meaning: "cobre, bronce", freq: 139 },
+    { hebrew: "נָשִׂיא", translit: "nasí", meaning: "jefe, líder, príncipe", freq: 130 },
+    { hebrew: "עֶרֶב", translit: "érev", meaning: "tarde, atardecer", freq: 134 },
+    { hebrew: "עֶצֶם", translit: "étsem", meaning: "hueso, esqueleto", freq: 126 },
+    { hebrew: "פְּרִי", translit: "perí", meaning: "fruto, descendencia", freq: 119 },
+    { hebrew: "קָהָל", translit: "kahál", meaning: "asamblea, comunidad, multitud", freq: 123 },
+    { hebrew: "רֶכֶב", translit: "réjev", meaning: "carro, carros, jinetes", freq: 120 },
+    { hebrew: "לָשׁוֹן", translit: "lashón", meaning: "lengua, lenguaje", freq: 117 },
+    { hebrew: "תּוֹעֵבָה", translit: "to'evá", meaning: "abominación, cosa aborrecible", freq: 118 }
+],
+
+week24: [
+    // Verbos
+    { hebrew: "אָמַן", translit: "amán", meaning: "ser fiable, ser fiel, ser digno de confianza", freq: 0 },
+    { hebrew: "יָשַׁע", translit: "yashá", meaning: "ser librado, ser victorioso, recibir ayuda", freq: 0 },
+    { hebrew: "יָתַר", translit: "yatár", meaning: "ser dejado, quedar, sobrar", freq: 0 },
+    { hebrew: "כּוּן", translit: "kun", meaning: "ser establecido, ser firme, estar listo", freq: 0 },
+    { hebrew: "לָחַם", translit: "lajám", meaning: "pelear, hacer batalla con", freq: 0 },
+    { hebrew: "מָלַט", translit: "malát", meaning: "escapar, huir a un lugar seguro", freq: 0 },
+    { hebrew: "נָחַם", translit: "najám", meaning: "sentir pena, arrepentirse, tener compasión", freq: 0 },
+    { hebrew: "נָכָה", translit: "najá", meaning: "golpear, herir, destruir", freq: 0 },
+    { hebrew: "נָצַב", translit: "natsáv", meaning: "estar firme, tomar posición", freq: 0 },
+    { hebrew: "נָצַל", translit: "natsál", meaning: "ser rescatado, ser librado", freq: 0 },
+    { hebrew: "סָתַר", translit: "satár", meaning: "ser escondido, esconderse", freq: 0 },
+    { hebrew: "פָּלָא", translit: "palá", meaning: "ser extraordinario, ser maravilloso", freq: 0 },
+    { hebrew: "רוּץ", translit: "ruts", meaning: "correr", freq: 0 },
+    { hebrew: "שָׁחַת", translit: "shaját", meaning: "arruinar, destruir, echar a perder", freq: 0 },
+    { hebrew: "שָׁמַד", translit: "shamád", meaning: "ser exterminado, ser destruido", freq: 0 }
+],
+
+week25: [
+    // Verbos
+    { hebrew: "הָפַךְ", translit: "hafáj", meaning: "volver, trastornar, derrocar, destruir", freq: 0 },
+    { hebrew: "זָנָה", translit: "zaná", meaning: "cometer fornicación, ser ramera, ser infiel", freq: 0 },
+    { hebrew: "חָרָה", translit: "jará", meaning: "estar caliente, arder de ira, enojarse", freq: 0 },
+    { hebrew: "רָעַע", translit: "ra'á", meaning: "estar mal, ser malo, ser desagradable", freq: 0 },
+    { hebrew: "שָׂבַע", translit: "savá", meaning: "estar satisfecho, saciarse, comer hasta saciarse", freq: 0 },
+    { hebrew: "שָׁכַח", translit: "shajáj", meaning: "olvidar", freq: 0 },
+    { hebrew: "שָׁמֵם", translit: "shamém", meaning: "estar desierto, estar deshabitado, estar desolado", freq: 0 },
+    // Sustantivos
+    { hebrew: "זָכָר", translit: "zajár", meaning: "varón, hombre", freq: 82 },
+    { hebrew: "חֹשֶׁךְ", translit: "jóshej", meaning: "oscuridad", freq: 80 },
+    { hebrew: "מִגְרָשׁ", translit: "migrásh", meaning: "tierra abierta, pastizal", freq: 114 },
+    { hebrew: "מַמְלָכָה", translit: "mamlajá", meaning: "reino, dominio, reinado", freq: 117 },
+    { hebrew: "נָהָר", translit: "nahár", meaning: "río, corriente", freq: 119 },
+    { hebrew: "צֶדֶק", translit: "tsédek", meaning: "justicia, equidad", freq: 123 },
+    { hebrew: "רֹעֶה", translit: "ro'é", meaning: "pastor", freq: 84 }
+],
+
+week26: [
+    // Verbos
+    { hebrew: "בָּקַשׁ", translit: "bakásh", meaning: "buscar, descubrir, demandar, requerir", freq: 0 },
+    { hebrew: "דָּבַר", translit: "davár", meaning: "hablar", freq: 0 },
+    { hebrew: "הָלַל", translit: "halál", meaning: "alabar, cantar aleluya", freq: 0 },
+    { hebrew: "יָדָה", translit: "yadá", meaning: "agradecer, alabar, confesar", freq: 0 },
+    { hebrew: "כָּסָה", translit: "kasá", meaning: "cubrir, ocultar, esconder", freq: 0 },
+    { hebrew: "מָהַר", translit: "mahár", meaning: "darse prisa, apresurarse", freq: 0 },
+    { hebrew: "נָבָא", translit: "navá", meaning: "profetizar, estar en éxtasis profético", freq: 0 },
+    { hebrew: "נָבַט", translit: "navát", meaning: "mirar, contemplar, observar", freq: 0 },
+    { hebrew: "סָגַר", translit: "sagár", meaning: "cerrar, encerrar", freq: 0 },
+    { hebrew: "צָוָה", translit: "tsavá", meaning: "mandar, dar una orden, encargar", freq: 0 },
+    { hebrew: "קָטַר", translit: "katár", meaning: "hacer subir un sacrificio en humo, ofrecer quemando", freq: 0 },
+    { hebrew: "שִׁיר", translit: "shir", meaning: "cantar", freq: 0 },
+    { hebrew: "שִׁית", translit: "shit", meaning: "poner, colocar", freq: 0 },
+    { hebrew: "שָׁרַת", translit: "sharát", meaning: "ministrar, servir, atender al servicio de Dios", freq: 0 }
+],
+
+week27: [
+    // Verbos
+    { hebrew: "גּוּר", translit: "gur", meaning: "residir como extranjero, morar como forastero", freq: 0 },
+    { hebrew: "יָעַץ", translit: "ya'áts", meaning: "aconsejar, planificar, decidir", freq: 0 },
+    { hebrew: "לָמַד", translit: "lamád", meaning: "aprender; (Piel) enseñar", freq: 0 },
+    { hebrew: "מָשַׁל", translit: "mashál", meaning: "gobernar, reinar, tener dominio", freq: 0 },
+    { hebrew: "מָכַר", translit: "majár", meaning: "vender, entregar", freq: 0 },
+    { hebrew: "עָזַר", translit: "azár", meaning: "ayudar, asistir, socorrer", freq: 0 },
+    { hebrew: "עָנָה", translit: "aná", meaning: "afligir, oprimir, humillar, violar", freq: 0 },
+    { hebrew: "קָלַל", translit: "kalál", meaning: "ser pequeño, ser veloz; declarar maldito", freq: 0 },
+    { hebrew: "קָנָה", translit: "kaná", meaning: "adquirir, comprar", freq: 0 },
+    { hebrew: "רָכַב", translit: "rajáv", meaning: "montar y cabalgar, cabalgar", freq: 0 },
+    { hebrew: "שָׁחַט", translit: "shaját", meaning: "matar, degollar para sacrificio", freq: 0 },
+    // Sustantivos
+    { hebrew: "אָחוֹת", translit: "ajót", meaning: "hermana, pariente, amada", freq: 119 },
+    { hebrew: "כָּנָף", translit: "kanáf", meaning: "ala, borde, extremidad", freq: 111 },
+    { hebrew: "עַמּוּד", translit: "amúd", meaning: "columna, pilar, poste de tienda", freq: 112 },
+    { hebrew: "שֶׁקֶר", translit: "shéker", meaning: "mentira, engaño, falsedad", freq: 113 }
+],
+
+week28: [
+    // Verbos
+    { hebrew: "אָסַר", translit: "asár", meaning: "atar, encadenar, encarcelar", freq: 0 },
+    { hebrew: "זָעַק", translit: "za'ák", meaning: "clamar, pedir ayuda, convocar", freq: 0 },
+    { hebrew: "חָזָה", translit: "jazá", meaning: "ver, contemplar, percibir", freq: 0 },
+    { hebrew: "חָלָה", translit: "jalá", meaning: "estar débil, estar cansado, estar enfermo", freq: 0 },
+    { hebrew: "חָנַן", translit: "janán", meaning: "ser gracioso, mostrar favor, favorecer", freq: 0 },
+    { hebrew: "מָאַס", translit: "ma'ás", meaning: "rehusar, rechazar, despreciar", freq: 0 },
+    { hebrew: "עוּר", translit: "ur", meaning: "estar despierto, despertar", freq: 0 },
+    { hebrew: "עָרַךְ", translit: "aráj", meaning: "disponer, poner en orden, arreglar, formar batalla", freq: 0 },
+    { hebrew: "רָחַץ", translit: "rajáts", meaning: "lavar, bañar", freq: 0 },
+    { hebrew: "שָׂכַל", translit: "sajál", meaning: "entender, comprender, tener éxito", freq: 0 },
+    // Sustantivos
+    { hebrew: "מַרְאֶה", translit: "mar'é", meaning: "visión, vista, apariencia", freq: 103 },
+    { hebrew: "נֶגֶב", translit: "négev", meaning: "sur, Neguev", freq: 112 },
+    { hebrew: "עָפָר", translit: "afár", meaning: "polvo, tierra seca", freq: 110 },
+    { hebrew: "פַּעַם", translit: "pá'am", meaning: "pie, paso, vez", freq: 118 }
+],
+
+week29: [
+    // Verbos
+    { hebrew: "לִין", translit: "lin", meaning: "pasar la noche, hospedarse, morar", freq: 0 },
+    { hebrew: "מָשַׁח", translit: "masháj", meaning: "ungir, untar", freq: 0 },
+    { hebrew: "נָצַר", translit: "natsár", meaning: "vigilar, guardar, proteger, preservar", freq: 0 },
+    // Sustantivos
+    { hebrew: "גֵּר", translit: "ger", meaning: "extranjero, forastero, peregrino", freq: 92 },
+    { hebrew: "חַיָּה", translit: "jayá", meaning: "animal, bestia", freq: 96 },
+    { hebrew: "חֵלֶב", translit: "jélev", meaning: "grasa; metafóricamente, lo mejor, parte escogida", freq: 92 },
+    { hebrew: "חֲמוֹר", translit: "jamór", meaning: "asno, burro", freq: 96 },
+    { hebrew: "יֶתֶר", translit: "yéter", meaning: "resto, sobrante, exceso", freq: 97 },
+    { hebrew: "עוֹר", translit: "or", meaning: "piel, cuero", freq: 99 },
+    { hebrew: "עֹז", translit: "oz", meaning: "fuerza, poder, fortaleza", freq: 76 },
+    { hebrew: "פֶּשַׁע", translit: "pésha", meaning: "transgresión, rebelión, crimen", freq: 93 },
+    { hebrew: "קָצֶה", translit: "katsé", meaning: "extremo, borde, límite", freq: 92 },
+    { hebrew: "שִׂמְחָה", translit: "simjá", meaning: "alegría, gozo, regocijo", freq: 94 },
+    { hebrew: "תָּמִים", translit: "tamím", meaning: "intachable, perfecto, honesto, devoto", freq: 91 }
+],
+
+week30: [
+    // Verbos
+    { hebrew: "חָלַל", translit: "jalál", meaning: "ser profanado; profanar; comenzar", freq: 0 },
+    { hebrew: "נָגַד", translit: "nagád", meaning: "decir, anunciar, informar, declarar", freq: 0 },
+    { hebrew: "שָׁבַע", translit: "shavá", meaning: "jurar, tomar juramento", freq: 0 },
+    { hebrew: "שָׁלַךְ", translit: "shaláj", meaning: "enviar, arrojar, echar", freq: 0 },
+    // Sustantivos
+    { hebrew: "דַּעַת", translit: "dá'at", meaning: "conocimiento, entendimiento", freq: 0 },
+    { hebrew: "דֶּלֶת", translit: "délet", meaning: "puerta", freq: 0 },
+    { hebrew: "הָמוֹן", translit: "hamón", meaning: "multitud, estruendo", freq: 0 },
+    { hebrew: "זְרוֹעַ", translit: "zeróa", meaning: "brazo; fuerza o poder", freq: 0 },
+    { hebrew: "כְּרוּב", translit: "keruv", meaning: "querubín", freq: 0 },
+    { hebrew: "כֶּרֶם", translit: "kérem", meaning: "viñedo", freq: 0 },
+    { hebrew: "מַלְכוּת", translit: "maljut", meaning: "reino, dominio", freq: 0 },
+    { hebrew: "עֵצָה", translit: "etsá", meaning: "consejo, plan", freq: 0 },
+    // Adjetivos
+    { hebrew: "חָלָל", translit: "jalál", meaning: "traspasado, muerto, profanado", freq: 0 },
+    { hebrew: "טָמֵא", translit: "tamé", meaning: "impuro, inmundo", freq: 0 }
+],
+
+week31: [
+    // Sustantivos
+    { hebrew: "אָוֶן", translit: "áven", meaning: "iniquidad, maldad, malhechor", freq: 81 },
+    { hebrew: "אוֹצָר", translit: "otsár", meaning: "tesoro, tesorería, almacén", freq: 79 },
+    { hebrew: "אוֹת", translit: "ot", meaning: "señal, marca, prenda", freq: 79 },
+    { hebrew: "גּוֹרָל", translit: "gorál", meaning: "suerte, porción, asignación", freq: 77 },
+    { hebrew: "יְשׁוּעָה", translit: "yeshuá", meaning: "salvación, ayuda, liberación", freq: 78 },
+    { hebrew: "מִקְנֶה", translit: "mikné", meaning: "ganado, animales, propiedad", freq: 76 },
+    { hebrew: "מִשְׁמֶרֶת", translit: "mishméret", meaning: "guardia, responsabilidad", freq: 78 },
+    { hebrew: "נֶגַע", translit: "néga", meaning: "plaga, aflicción, marca", freq: 78 },
+    { hebrew: "צַר", translit: "tsar", meaning: "adversario, enemigo", freq: 72 },
+    { hebrew: "קֶדֶם", translit: "kédem", meaning: "este, tiempos antiguos", freq: 61 },
+    { hebrew: "קָרְבָּן", translit: "korbán", meaning: "ofrenda, presente", freq: 80 },
+    { hebrew: "שֶׁקֶל", translit: "shékel", meaning: "medida de peso, siclo", freq: 88 }
+],
+
+week32: [
+    // Sustantivos
+    { hebrew: "אֶרֶז", translit: "érez", meaning: "cedro", freq: 73 },
+    { hebrew: "צוּר", translit: "tsur", meaning: "roca, peñasco", freq: 73 },
+    { hebrew: "קֶרֶן", translit: "kéren", meaning: "cuerno", freq: 76 },
+    { hebrew: "קֶשֶׁת", translit: "késhet", meaning: "arco, arma", freq: 76 }
+],
+
+week33: [
+    // Sustantivos
+    { hebrew: "בֶּטֶן", translit: "béten", meaning: "vientre, estómago, matriz", freq: 0 },
+    { hebrew: "הֶבֶל", translit: "hével", meaning: "vanidad, futilidad, aliento", freq: 0 },
+    { hebrew: "חֶרְפָּה", translit: "jerbá", meaning: "afrenta, desgracia, vergüenza", freq: 0 },
+    { hebrew: "מִזְרָח", translit: "mizráj", meaning: "este, amanecer", freq: 0 }
+],
+
+week34: [
+    // Verbos
+    { hebrew: "עוּף", translit: "uf", meaning: "volar", freq: 0 },
+    { hebrew: "פָּלַל", translit: "palál", meaning: "orar, hacer intercesión", freq: 0 },
+    // Sustantivos
+    { hebrew: "עוֹף", translit: "of", meaning: "aves, insectos, criaturas voladoras", freq: 0 },
+    { hebrew: "עֵז", translit: "ez", meaning: "cabra, pelo de cabra", freq: 0 },
+    { hebrew: "קִיר", translit: "kir", meaning: "muro, pared", freq: 0 },
+    { hebrew: "מִקְדָּשׁ", translit: "mikdásh", meaning: "santuario", freq: 0 },
+    { hebrew: "שׁוֹפָר", translit: "shofár", meaning: "trompeta, cuerno de carnero", freq: 0 }
+],
+
+week35: [
+    // Sustantivos
+    { hebrew: "בַּרְזֶל", translit: "barzél", meaning: "hierro", freq: 76 },
+    { hebrew: "עֵד", translit: "ed", meaning: "testigo", freq: 69 },
+    { hebrew: "צָרָה", translit: "tsará", meaning: "angustia, ansiedad, aflicción", freq: 70 },
+    { hebrew: "שׁוֹר", translit: "shor", meaning: "buey, toro, vaca", freq: 79 },
+    { hebrew: "שֻׁלְחָן", translit: "shulján", meaning: "mesa", freq: 71 },
+    { hebrew: "תְּפִלָּה", translit: "tefilá", meaning: "oración", freq: 77 }
+]
+        };
+
+        // ==================== ESTADO DEL JUEGO ====================
+        let currentWeek = 'week8';
+        let words = vocabData[currentWeek];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let currentQuestion = null;
+        let shuffledOptions = [];
+
+        // Elementos DOM
+        const weekBtns = document.querySelectorAll('.week-btn');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+        const nextBtn = document.getElementById('nextBtn');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressDisplay = document.getElementById('progressDisplay');
+        const resetBtn = document.getElementById('resetBtn');
+        const bigAudioBtn = document.getElementById('bigAudioBtn');
+        const smallAudioBtn = document.getElementById('smallAudioBtn');
+
+        // ==================== FUNCIONES ====================
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function getRandomWrongOptions(correctHebrew, count = 3) {
+            const otherHebrew = words
+                .filter((w, idx) => idx !== currentIndex)
+                .map(w => w.hebrew);
+            
+            const shuffled = shuffleArray([...otherHebrew]);
+            return shuffled.slice(0, count);
+        }
+
+        function speakHebrew(text) {
+            if (!window.speechSynthesis) {
+                alert("Tu navegador no soporta síntesis de voz.");
+                return;
+            }
+            // Detener cualquier audio anterior
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'he-IL';
+            utterance.rate = 0.7; // Un poco más lento para mejor comprensión
+            utterance.pitch = 0.9;
+            
+            // Buscar voz en hebreo si está disponible
+            const voices = window.speechSynthesis.getVoices();
+            const hebrewVoice = voices.find(voice => voice.lang.includes('he') || voice.lang.includes('iw'));
+            if (hebrewVoice) {
+                utterance.voice = hebrewVoice;
+            }
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function loadQuestion() {
+            if (words.length === 0) return;
+            
+            currentQuestion = words[currentIndex];
+            
+            // Obtener opciones incorrectas
+            const correct = currentQuestion.hebrew;
+            const wrongOptions = getRandomWrongOptions(correct, 3);
+            
+            let options = [correct, ...wrongOptions];
+            
+            // Asegurar que tengamos 4 opciones
+            if (options.length < 4) {
+                const allOtherHebrew = [];
+                for (const week in vocabData) {
+                    if (week !== currentWeek) {
+                        vocabData[week].forEach(w => allOtherHebrew.push(w.hebrew));
+                    }
+                }
+                const extraShuffled = shuffleArray(allOtherHebrew);
+                while (options.length < 4) {
+                    options.push(extraShuffled.pop() || "ברוך");
+                }
+            }
+            
+            shuffledOptions = shuffleArray([...options]);
+            
+            renderOptions();
+            
+            answered = false;
+            feedbackMessage.innerHTML = '';
+            feedbackMessage.className = 'feedback-message';
+            nextBtn.disabled = true;
+            
+            progressDisplay.textContent = `Pregunta ${currentIndex + 1}/${words.length}`;
+            scoreDisplay.textContent = `${score}/${words.length}`;
+            
+            // Reproducir audio automáticamente al cargar nueva pregunta
+            setTimeout(() => {
+                speakHebrew(currentQuestion.hebrew);
+            }, 100);
+        }
+
+        function renderOptions() {
+            optionsContainer.innerHTML = '';
+            shuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.setAttribute('dir', 'rtl');
+                btn.dataset.option = option;
+                btn.dataset.index = index;
+                btn.addEventListener('click', () => handleOptionClick(option));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionClick(selectedHebrew) {
+            if (answered) return;
+            
+            const correct = currentQuestion.hebrew;
+            const isCorrect = (selectedHebrew === correct);
+            
+            answered = true;
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                if (btn.dataset.option === correct) {
+                    btn.classList.add('correct');
+                } else if (btn.dataset.option === selectedHebrew && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            if (isCorrect) {
+                score++;
+                feedbackMessage.innerHTML = '✅ ¡Correcto!';
+                feedbackMessage.className = 'feedback-message correct';
+            } else {
+                feedbackMessage.innerHTML = `❌ Incorrecto. La palabra correcta era: ${correct}`;
+                feedbackMessage.className = 'feedback-message incorrect';
+            }
+            
+            scoreDisplay.textContent = `${score}/${words.length}`;
+            nextBtn.disabled = false;
+        }
+
+        function goToNext() {
+            if (currentIndex < words.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                // Fin del juego
+                optionsContainer.innerHTML = '';
+                feedbackMessage.innerHTML = `🎉 ¡Felicidades! Has completado la semana. Puntuación: ${score}/${words.length}`;
+                feedbackMessage.className = 'feedback-message correct';
+                nextBtn.disabled = true;
+            }
+        }
+
+        function changeWeek(week) {
+            currentWeek = week;
+            words = vocabData[currentWeek];
+            currentIndex = 0;
+            score = 0;
+            answered = false;
+            
+            weekBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.week === week) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            loadQuestion();
+        }
+
+        function resetGame() {
+            currentIndex = 0;
+            score = 0;
+            answered = false;
+            loadQuestion();
+        }
+
+        // ==================== EVENTOS ====================
+        
+        weekBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                changeWeek(btn.dataset.week);
+            });
+        });
+
+        nextBtn.addEventListener('click', goToNext);
+        resetBtn.addEventListener('click', resetGame);
+
+        // Botones de audio
+        bigAudioBtn.addEventListener('click', () => {
+            if (currentQuestion) {
+                speakHebrew(currentQuestion.hebrew);
+            }
+        });
+
+        smallAudioBtn.addEventListener('click', () => {
+            if (currentQuestion) {
+                speakHebrew(currentQuestion.hebrew);
+            }
+        });
+
+        // Teclado: flecha derecha para siguiente, espacio para repetir audio
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && !nextBtn.disabled) {
+                nextBtn.click();
+            } else if (e.code === 'Space') {
+                e.preventDefault();
+                if (currentQuestion) {
+                    speakHebrew(currentQuestion.hebrew);
+                }
+            }
+        });
+
+        // Inicializar
+        changeWeek('week8');
+    </script>
+</body>
+</html>
