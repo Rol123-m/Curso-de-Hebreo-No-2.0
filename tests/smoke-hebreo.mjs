@@ -8,6 +8,7 @@ const app = read("app.js");
 const portal = read("student-portal-hebreo.js");
 const client = read("supabase-client.js");
 const loginFunction = read("backend/supabase/functions/login-by-username/index.ts");
+const examFunction = read("backend/supabase/functions/course-exams/index.ts");
 
 for (const [name, source] of [
   ["app.js", app],
@@ -25,6 +26,8 @@ for (const [, path] of html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="([^"
 
 assert.match(portal, /08991c19-1ae5-4189-aab1-403c046df2ff/, "El portal debe estar ligado al curso de Hebreo.");
 assert.match(app, /hebreo-biblico/, "El inicio de sesión debe comprobar la matrícula de Hebreo.");
+assert.match(app, /auth\.getSession\(\)/, "El campus debe recuperar una sesión válida al recargar.");
+assert.match(app, /async cargarUsuarioAutenticado\(user, db\)/, "El acceso y la restauración deben validar la misma identidad y matrícula.");
 assert.match(client, /sb-zczssstnolqlcrdbgpzr-hebreo-2-auth-token/, "La sesión debe usar almacenamiento aislado de Hebreo.");
 assert.doesNotMatch(client, /service_role|sb_secret_/i, "Nunca exponer claves secretas en el frontend.");
 
@@ -36,4 +39,10 @@ assert.doesNotMatch(loginForm, /type="email"/i, "El acceso no debe pedir correo.
 assert.match(loginFunction, /username\.includes\("@"\)/, "El backend debe rechazar correos como identificador.");
 assert.doesNotMatch(loginFunction, /isEmail|validEmail/, "El backend no debe aceptar inicio de sesión por correo.");
 
-console.log("OK: recursos locales, sintaxis JS, aislamiento de Hebreo y acceso solo por usuario.");
+assert.match(portal, /async submit\(e\)\{const form=e\.target;[\\s\\S]*?e\.preventDefault\(\);let db=await this\.db\(\)/, "Los formularios deben cancelar el envío del navegador antes de esperar a Supabase.");
+assert.match(portal, /autoSubmitted/, "La entrega automática del examen debe evitar dobles envíos.");
+assert.match(examFunction, /SUBMISSION_GRACE_MS = 5000/, "La entrega cronometrada debe tolerar la latencia de red al agotarse el tiempo.");
+assert.match(examFunction, /60000 \+ SUBMISSION_GRACE_MS/g, "El servidor debe aplicar el margen de entrega tanto al reanudar como al entregar.");
+assert.match(html, /app\.js\\?v=20261211-hebreo-pro-2/, "El HTML debe cargar el app.js actualizado.");
+assert.match(html, /student-portal-hebreo\.js\\?v=20261211-hebreo-pro-4/, "El HTML debe cargar el portal actualizado.");
+console.log("OK: recursos locales, sintaxis JS, sesión persistente, aislamiento del curso, formularios y exámenes cronometrados.");
