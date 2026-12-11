@@ -42,6 +42,8 @@ assert.doesNotMatch(loginFunction, /isEmail|validEmail/, "El backend no debe ace
 assert.ok(portal.indexOf("e.preventDefault();let db=await this.db()") > portal.indexOf("async submit(e){const form=e.target;"), "Los formularios deben cancelar el envío del navegador antes de esperar a Supabase.");
 assert.match(portal, /autoSubmitted/, "La entrega automática del examen debe evitar dobles envíos.");
 assert.match(examFunction, /SUBMISSION_GRACE_MS = 5000/, "La entrega cronometrada debe tolerar la latencia de red al agotarse el tiempo.");
+assert.match(examFunction, /attempt\.status === "graded"/, "El servidor debe recuperar una calificación si el cliente perdió la respuesta.");
+assert.match(examFunction, /savedGrade/, "La recuperación de una entrega debe consultar la nota ya guardada.");
 assert.match(examFunction, /60000 \+ SUBMISSION_GRACE_MS/g, "El servidor debe aplicar el margen de entrega tanto al reanudar como al entregar.");
 assert.ok(html.includes("app.js?v=20261211-hebreo-pro-2"), "El HTML debe cargar el app.js actualizado.");
 assert.ok(html.includes("student-portal-hebreo.js?v=20261211-hebreo-pro-4"), "El HTML debe cargar el portal actualizado.");
