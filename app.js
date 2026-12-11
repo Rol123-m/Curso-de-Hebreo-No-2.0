@@ -48,9 +48,79 @@ class CursoHebreoApp {
     }
 
     async verificarAutenticacion() {
-        localStorage.removeItem('usuarioActual');localStorage.removeItem('autenticado');
-        try{const ready=await window.VPS_SUPABASE_READY;/* Se conserva la sesión persistente; la identidad se vuelve a validar al entrar. */}catch(e){console.warn('Sesión pendiente de iniciar:',e.message);}
+        try {
+            const ready = await window.VPS_SUPABASE_READY;
+            const db = ready.client;
+            const { data: sessionData, error: sessionError } = await db.auth.getSession();
+            if (sessionError) throw sessionError;
+            if (sessionData?.session?.access_token) {
+                const { data: authData, error: authError } = await db.auth.getUser(sessionData.session.access_token);
+                if (authError || !authData?.user) throw authError || new Error('La sesión ya no es válida.');
+                await this.cargarUsuarioAutenticado(authData.user, db);
+                this.mostrarDashboard();
+                return;
+            }
+        } catch (error) {
+            console.warn('No se pudo restaurar la sesión:', error.message);
+            try { await window.vpsSupabase?.auth.signOut(); } catch (_) {}
+        }
+        this.usuarioActual = null;
         this.mostrarLogin();
+    }
+
+    async cargarUsuarioAutenticado(user, db) {
+        if (!user?.id) throw new Error('No se pudo identificar la cuenta.');
+        const { data: profile, error: profileError } = await db
+            .from('profiles')
+            .select('id,full_name,email,role,direction_title,account_status,is_active')
+            .eq('id', user.id)
+            .single();
+        if (profileError) throw profileError;
+        if (!profile.is_active || profile.account_status !== 'active') {
+            throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
+        }
+
+        if (profile.role === 'estudiante') {
+            const { data: enrollments, error: enrollmentError } = await db
+                .from('enrollments')
+                .select('id,course_id,group_code,status,courses(id,slug,name)')
+                .eq('student_id', user.id)
+                .eq('status', 'active');
+            if (enrollmentError) throw enrollmentError;
+            const enrollment = (enrollments || []).find(row => row.courses?.slug === 'hebreo-biblico');
+            if (!enrollment) throw new Error('Tu cuenta no tiene matrícula activa en Hebreo Bíblico.');
+            this.usuarioActual = {
+                id: user.id,
+                nombre: profile.full_name,
+                email: profile.email,
+                rol: 'estudiante',
+                esProfesor: false,
+                grupo: enrollment.group_code || '',
+                grupoNombre: enrollment.group_code ? 'Grupo ' + enrollment.group_code : 'Hebreo Bíblico',
+                progreso: this.obtenerProgresoUsuario(user.id)
+            };
+        } else if (profile.role === 'profesor' || profile.role === 'direccion') {
+            const { data: assignments, error: assignmentError } = await db
+                .from('course_teachers')
+                .select('course_id,courses(id,slug,name)')
+                .eq('teacher_id', user.id);
+            if (assignmentError) throw assignmentError;
+            if (profile.role === 'profesor' && !(assignments || []).some(row => row.courses?.slug === 'hebreo-biblico')) {
+                throw new Error('No tienes asignación docente en Hebreo Bíblico.');
+            }
+            this.usuarioActual = {
+                id: user.id,
+                nombre: profile.full_name,
+                email: profile.email,
+                rol: profile.direction_title || profile.role,
+                esProfesor: true,
+                permisos: ['ver_todos', 'editar_contenido', 'ver_estadisticas']
+            };
+        } else {
+            throw new Error('Tu cuenta no tiene un rol habilitado para este curso.');
+        }
+        this.usuarioActual.supabaseUserId = user.id;
+        return this.usuarioActual;
     }
 
     mostrarLogin() {
@@ -115,23 +185,7 @@ class CursoHebreoApp {
             const {data:sessionData,error:sessionError}=await db.auth.setSession(loginData.session);
             if(sessionError) throw sessionError;
             const user=sessionData.user||loginData.session.user;
-            if(!user?.id) throw new Error('No se pudo identificar la cuenta.');
-            const {data:p,error:pe}=await db.from('profiles').select('id,full_name,email,role,direction_title,account_status,is_active').eq('id',user.id).single();
-            if(pe) throw pe;
-            if(!p.is_active||p.account_status!=='active') throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
-            if(p.role==='estudiante'){
-                const {data:rows,error:ee}=await db.from('enrollments').select('id,course_id,group_code,status,courses(id,slug,name)').eq('student_id',user.id).eq('status','active');
-                if(ee) throw ee;
-                const enrollment=(rows||[]).find(x=>x.courses?.slug==='hebreo-biblico');
-                if(!enrollment) throw new Error('Tu cuenta no tiene matrícula activa en Hebreo Bíblico.');
-                this.usuarioActual={id:user.id,nombre:p.full_name,email:p.email,rol:'estudiante',esProfesor:false,grupo:enrollment.group_code||'',grupoNombre:enrollment.group_code?'Grupo '+enrollment.group_code:'Hebreo Bíblico',progreso:this.obtenerProgresoUsuario(user.id)};
-            }else if(p.role==='profesor'||p.role==='direccion'){
-                const {data:assignments,error:ae}=await db.from('course_teachers').select('course_id,courses(id,slug,name)').eq('teacher_id',user.id);
-                if(ae) throw ae;
-                if(p.role==='profesor'&&!(assignments||[]).some(x=>x.courses?.slug==='hebreo-biblico')) throw new Error('No tienes asignación docente en Hebreo Bíblico.');
-                this.usuarioActual={id:user.id,nombre:p.full_name,email:p.email,rol:p.direction_title||p.role,esProfesor:true,permisos:['ver_todos','editar_contenido','ver_estadisticas']};
-            }else throw new Error('Tu cuenta no tiene un rol habilitado para este curso.');
-            this.usuarioActual.supabaseUserId=user.id;
+            await this.cargarUsuarioAutenticado(user,db);
             localStorage.setItem('usuarioActual',JSON.stringify(this.usuarioActual));localStorage.setItem('autenticado','true');
             this.mostrarDashboard();
         }catch(error){
