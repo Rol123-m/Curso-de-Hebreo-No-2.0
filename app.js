@@ -64,7 +64,7 @@ class CursoHebreoApp {
               <p class="text-muted">Convocatoria académica 2027 · Vivos para Servir</p>
             </div>
             <form id="vps-login-form">
-              <div class="form-group"><label for="vps-email">Correo electrónico</label><input id="vps-email" type="email" class="form-control" autocomplete="username" required></div>
+              <div class="form-group"><label for="vps-username">Nombre de usuario</label><input id="vps-username" type="text" class="form-control" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tu nombre de usuario" required></div>
               <div class="form-group"><label for="vps-password">Contraseña</label><input id="vps-password" type="password" class="form-control" autocomplete="current-password" required></div>
               <button type="submit" class="btn btn-block">Entrar a mi curso</button>
               <p class="text-muted" style="margin-top:14px">El sistema detectará automáticamente tu matrícula y tus permisos.</p>
@@ -92,16 +92,29 @@ class CursoHebreoApp {
     }
 
     async loginEstudiante() {
-        const email=document.getElementById('vps-email')?.value.trim();
+        const username=document.getElementById('vps-username')?.value.trim().toLowerCase();
         const password=document.getElementById('vps-password')?.value;
-        if(!email||!password) return this.mostrarError('Escribe tu correo y contraseña.');
+        if(!username||!password) return this.mostrarError('Escribe tu nombre de usuario y contraseña.');
         const button=document.querySelector('#vps-login-form button');
         if(button){button.disabled=true;button.textContent='Verificando acceso…';}
         try{
             const ready=await window.VPS_SUPABASE_READY,db=ready.client;
-            const {data,error}=await db.auth.signInWithPassword({email,password});
-            if(error) throw error;
-            const user=data.user;
+            const {data:loginData,error:loginError}=await db.functions.invoke('login-by-username',{
+                body:{username,password}
+            });
+            if(loginError) {
+                let message='No se pudo iniciar sesión.';
+                try {
+                    const details=loginError.context ? await loginError.context.json() : null;
+                    if(details?.error) message=details.error;
+                } catch (_) {}
+                throw new Error(message);
+            }
+            if(!loginData?.session) throw new Error(loginData?.error||'No se recibió una sesión válida.');
+            const {data:sessionData,error:sessionError}=await db.auth.setSession(loginData.session);
+            if(sessionError) throw sessionError;
+            const user=sessionData.user||loginData.session.user;
+            if(!user?.id) throw new Error('No se pudo identificar la cuenta.');
             const {data:p,error:pe}=await db.from('profiles').select('id,full_name,email,role,direction_title,account_status,is_active').eq('id',user.id).single();
             if(pe) throw pe;
             if(!p.is_active||p.account_status!=='active') throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
@@ -120,7 +133,10 @@ class CursoHebreoApp {
             this.usuarioActual.supabaseUserId=user.id;
             localStorage.setItem('usuarioActual',JSON.stringify(this.usuarioActual));localStorage.setItem('autenticado','true');
             this.mostrarDashboard();
-        }catch(error){await window.vpsSupabase?.auth.signOut();this.mostrarError(error.message||'No se pudo iniciar sesión.');}
+        }catch(error){
+            await window.vpsSupabase?.auth.signOut();
+            this.mostrarError(error.message||'No se pudo iniciar sesión.');
+        }
         finally{if(button){button.disabled=false;button.textContent='Entrar a mi curso';}}
     }
 
