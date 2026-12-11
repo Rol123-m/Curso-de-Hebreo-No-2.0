@@ -43,6 +43,10 @@ assert.doesNotMatch(loginFunction, /isEmail|validEmail/, "El backend no debe ace
 
 assert.ok(portal.indexOf("e.preventDefault();let db=await this.db()") > portal.indexOf("async submit(e){const form=e.target;"), "Los formularios deben cancelar el envío del navegador antes de esperar a Supabase.");
 assert.match(portal, /autoSubmitted/, "La entrega automática del examen debe evitar dobles envíos.");
+const styles = read("style.css");
+assert.ok(styles.includes(".gp-brand-logo") && styles.includes("border-radius:50%!important"), "El logotipo del campus debe tener formato circular.");
+assert.ok(portal.includes("async navigateResource(delta)"), "El modal debe permitir avanzar y retroceder entre recursos de una lección.");
+assert.ok(portal.includes("data-resource-nav"), "El modal debe mostrar controles de navegación.");
 assert.match(portal, /teacherLessonTools\(\)/, "La pestaña de unidades debe incluir las herramientas docentes.");
 assert.match(portal, /teacherForumTool\(\)/, "La pestaña Foro debe incluir la creación de temas.");
 assert.match(portal, /teacherExamTools\(\)/, "La pestaña Evaluaciones debe incluir la creación y preparación de pruebas.");
