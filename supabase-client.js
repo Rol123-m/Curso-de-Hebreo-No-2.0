@@ -13,7 +13,8 @@
     auth: {
       autoRefreshToken: true,
       persistSession: true,
-      detectSessionInUrl: true
+      detectSessionInUrl: true,
+      storageKey: "sb-zczssstnolqlcrdbgpzr-hebreo-2-auth-token"
     }
   });
 
