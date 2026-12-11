@@ -313,7 +313,7 @@ class CursoHebreoApp {
                                     '<i class="fas fa-user-graduate"></i> Estudiante - '}
                                 Introducción a la Gramática Hebrea
                             </p>
-                            <p class="text-muted"><small>Inicio: 3 de marzo, 2026</small></p>
+                            <p class="text-muted"><small>Convocatoria académica 2027</small></p>
                         </div>
                     </div>
                     
