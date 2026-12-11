@@ -1398,3 +1398,131 @@ html:has(.gp-shell),body:has(.gp-shell){min-height:100%;margin:0;padding:0;backg
 .gp-secondary{color:#672b33}
 .gp-live{color:#387d63}
 @media(max-width:760px){.gp-side{background:linear-gradient(160deg,#32151c,#722f37)}}
+
+
+/* Campus Hebreo 2027 · acabado visual y tipografía */
+:root{--hebrew-wine:#722f37;--hebrew-wine-deep:#351820;--hebrew-copper:#bd8b67;--hebrew-cream:#f8f5f1}
+html:has(.gp-shell),body:has(.gp-shell){min-height:100%;margin:0;padding:0;background:#f5f2ef}
+.container:has(.gp-shell){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:100vh}
+body:has(.gp-shell) .main-footer{display:none!important}
+.gp-shell{grid-template-columns:280px minmax(0,1fr);min-height:100dvh;background:#f6f4f1}
+.gp-side{background:linear-gradient(165deg,#2c141b 0%,#57232d 58%,#351820 100%);padding:24px 18px 18px}
+.gp-brand{gap:12px;padding:0 4px 22px;border-bottom:1px solid rgba(255,255,255,.13)}
+.gp-brand-logo{width:100%;max-width:174px;height:66px;object-fit:contain;object-position:center;background:#fff;border-radius:12px;padding:5px 8px}
+.gp-brand b{font-size:12px;letter-spacing:.1em;color:#fff}
+.gp-brand small{font-size:10px;color:#e8c9c1;line-height:1.45}
+.gp-user{margin:20px 0;padding:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:13px}
+.gp-user b{font-size:12px;color:#fff}
+.gp-user small{font-size:10px;color:#e2c8c1}
+.gp-avatar{background:linear-gradient(145deg,#c08c6c,#8b4b4e);color:white}
+.gp-nav{gap:5px}
+.gp-nav button{padding:12px 13px;border-radius:10px;font-size:12px;color:#f3e6e2}
+.gp-nav button span{font-size:16px;color:#e6b99f}
+.gp-nav button.active{background:rgba(255,255,255,.13);box-shadow:inset 3px 0 #e2b879;color:#fff}
+.gp-nav button:hover{background:rgba(255,255,255,.09)}
+.gp-side-bottom{padding-top:18px}
+.gp-side-bottom small{font-size:10px;color:#d6b9b2;line-height:1.5}
+.gp-logout{font-size:12px;padding:11px 12px;border-radius:10px}
+.gp-main{background:linear-gradient(145deg,#f8f6f3,#f1efec);min-height:100dvh}
+.gp-top{min-height:88px;padding:18px clamp(22px,4vw,58px);background:rgba(255,255,255,.94);border-bottom:1px solid #e9e1dc}
+.gp-top>div>small{font-size:10px;letter-spacing:.13em;color:#98605d}
+.gp-top h1{font-size:25px;line-height:1.25;color:#38202a;margin:5px 0 0}
+.gp-live{font-size:11px;color:#39785c;background:#edf6ef;padding:8px 11px;border-radius:20px}
+.gp-content{width:min(1440px,100%);margin:0 auto;padding:30px clamp(18px,3.3vw,48px) 56px}
+.gp-hero{min-height:245px;padding:clamp(26px,4vw,48px);border-radius:20px;background:linear-gradient(112deg,#351820,#6f3039 68%,#9d6254);box-shadow:0 18px 42px rgba(64,28,35,.15)}
+.gp-hero>div>small{font-size:10px;letter-spacing:.15em;color:#e9c9b8}
+.gp-hero h2{font-size:clamp(25px,3vw,36px);line-height:1.25;color:#fff;margin:12px 0}
+.gp-hero p{font-size:14px;max-width:600px;color:#f0ded7;line-height:1.7}
+.gp-hero-art{color:#f0d7c2}
+.gp-hero-art small{font-size:22px}
+.gp-hero-cta{font-size:12px;padding:12px 17px;border-radius:10px;background:#e2b879;color:#39212a}
+.gp-kpis{gap:14px;margin:20px 0 24px}
+.gp-kpis article,.gp-card{border:1px solid #e8e1dc;border-radius:16px;box-shadow:0 8px 24px rgba(54,32,29,.045)}
+.gp-kpis article{padding:19px 20px}
+.gp-kpis small{font-size:10px;letter-spacing:.09em;color:#927a73}
+.gp-kpis b{font-size:27px;color:#4b252d}
+.gp-meter{height:6px;background:#eee6e0}
+.gp-meter i,.gp-unit-progress em{background:linear-gradient(90deg,#8b3d48,#c18b69)}
+.gp-home-grid{gap:18px}
+.gp-card{padding:22px 24px;margin-bottom:18px}
+.gp-card h3{font-size:17px;color:#44232c;margin:0 0 14px}
+.gp-card p{font-size:13px;line-height:1.7;color:#6f625e}
+.gp-section-intro{font-size:13px;color:#746762;margin-bottom:18px}
+.gp-section-intro b{font-size:12px;color:#713b42}
+.gp-unit{border:1px solid #e9e1dc;border-radius:14px;margin:10px 0;background:#fff;box-shadow:0 4px 14px rgba(54,32,29,.035)}
+.gp-unit-head{padding:16px 18px;gap:14px}
+.gp-unit-num{width:42px;height:42px;border-radius:12px;background:#f6e9e5;color:#722f37;font-size:15px}
+.gp-unit-title b{font-size:14px;color:#3e2630}
+.gp-unit-title small{font-size:11px;color:#887b75;line-height:1.5}
+.gp-unit-progress{font-size:11px;color:#8a4c50}
+.gp-chevron{font-size:22px}
+.gp-resource-list{padding:8px 20px 14px 76px}
+.gp-resource{padding:12px 0;gap:12px}
+.gp-resource-icon{width:36px;height:36px;border-radius:10px;background:#f7eeea;color:#7b3942;font-size:15px}
+.gp-resource-info b{font-size:13px;color:#3f3030;line-height:1.4}
+.gp-resource-info small{font-size:10px;color:#91827c}
+.gp-primary,.gp-secondary,.gp-done-btn{font-size:11px;padding:10px 14px;border-radius:9px}
+.gp-primary{background:linear-gradient(110deg,#833b46,#57232d);color:#fff}
+.gp-secondary{background:#f2e9e5;color:#69343c}
+.gp-done-btn{width:34px;height:34px}
+.gp-last{font-size:10px;color:#93847e}
+.gp-exam,.gp-grade{padding:17px 0;gap:18px}
+.gp-exam b,.gp-grade b{font-size:14px;color:#452730}
+.gp-exam p,.gp-grade p{font-size:12px;color:#766965;line-height:1.55}
+.gp-exam small,.gp-grade small{font-size:10px;color:#978780}
+.gp-grade strong{font-size:17px;color:#793d46}
+.gp-table{min-width:720px}
+.gp-table th{font-size:10px;color:#927f79;padding:13px 10px}
+.gp-table td{font-size:12px;color:#6b5c57;padding:15px 10px}
+.gp-table td b{font-size:13px;color:#412832}
+.gp-table td small{font-size:10px}
+.gp-text-btn{font-size:12px;color:#85444a}
+.gp-record-head h2{font-size:23px;color:#44232c}
+.gp-record-head small{font-size:10px;color:#94585a}
+.gp-record-head p{font-size:12px}
+.gp-record-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:15px}
+.gp-record-stats span{padding:14px;background:#faf6f3;border:1px solid #eee4de;border-radius:12px;font-size:11px;color:#7e6b64}
+.gp-record-stats b{display:block;font-size:20px;color:#793d46;margin-bottom:3px}
+.gp-record-unit{padding:16px 0}
+.gp-record-unit>b{font-size:13px;color:#452730}
+.gp-record-resource{font-size:11px;color:#6e5f59;padding:9px 0}
+.gp-record-resource small{font-size:10px;color:#8b4b50}
+.gp-forum-topic{border:1px solid #e9dfda;border-radius:15px;padding:18px;background:#fff}
+.gp-forum-post{background:#f8f3ef;border-left-color:#87414a}
+.gp-forum-post p{font-size:12px;line-height:1.6}
+.gp-forum-post small{font-size:10px}
+.gp-forum-topic small{font-size:10px}
+.gp-manage-form{gap:15px}
+.gp-manage-form label{font-size:12px;color:#604b47}
+.gp-manage-form input,.gp-manage-form select,.gp-manage-form textarea,.gp-forum-reply textarea{font:500 14px/1.5 Inter,"Segoe UI",sans-serif;border-color:#e5d9d2;background:#fff;color:#402b2d}
+.gp-manage-row{border-color:#ece2dc;background:#fff;border-radius:12px}
+.gp-manage-row b{font-size:12px;color:#452730}
+.gp-manage-row small{font-size:10px;color:#8b7b75}
+.gp-hint,.gp-forum-closed{font-size:11px}
+.gp-modal-backdrop{background:rgba(35,17,23,.78);backdrop-filter:blur(5px)}
+.gp-modal{border-radius:18px}
+.gp-modal>header{padding:16px 20px}
+.gp-modal>header small{font-size:9px;color:#985c5b}
+.gp-modal>header b{font-size:14px;color:#43252e}
+.gp-modal>header span{font-size:11px}
+.gp-modal>footer{font-size:11px}
+.gp-exam-modal{max-width:860px}
+.gp-exam-question>b,.gp-exam-question>b{font-size:14px;color:#422731}
+.gp-exam-option{font-size:13px;color:#594742}
+.gp-exam-question>small{font-size:11px}
+.gp-row-actions{gap:7px}
+body:not(:has(.gp-shell)){background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f7f2ef 45%,#eee7e3 100%)}
+.container:not(:has(.gp-shell)){display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 145px);padding:36px 20px}
+.login-container{width:min(100%,510px);margin:0 auto;padding:clamp(28px,5vw,48px);border:1px solid #eadfd9;border-radius:24px;background:rgba(255,255,255,.97);box-shadow:0 24px 70px rgba(65,31,35,.12)}
+.login-header{margin-bottom:28px}
+.login-header h1{font-size:clamp(25px,4vw,32px);line-height:1.25;color:#4a1c22;background:none;-webkit-text-fill-color:#4a1c22;margin:14px 0 8px}
+.login-header p{font-size:13px;color:#8a7771}
+.logo-main{width:205px;height:112px;max-width:85%;object-fit:contain;object-position:center;border-radius:12px;background:#fff;padding:7px 12px;box-shadow:0 8px 24px rgba(65,31,35,.1)}
+#vps-login-form label{font-size:12px;font-weight:700;color:#55373a;margin-bottom:7px}
+#vps-login-form .form-group{margin-bottom:18px}
+#vps-login-form .form-control{min-height:52px;border:1.5px solid #e6dcd7;border-radius:12px;background:#fff;padding:13px 15px;font:500 14px Inter,"Segoe UI",sans-serif;color:#38272a}
+#vps-login-form .form-control:focus{border-color:#8a4149;box-shadow:0 0 0 4px rgba(138,65,73,.12)}
+#vps-login-form button{min-height:50px;border:0;border-radius:12px;background:linear-gradient(110deg,#843b46,#4a1c22);font-size:13px;font-weight:800;letter-spacing:.02em;box-shadow:0 9px 22px rgba(74,28,34,.2)}
+#vps-login-form button:disabled{opacity:.7}
+@media(max-width:1050px){.gp-shell{grid-template-columns:240px minmax(0,1fr)}}
+@media(max-width:760px){.gp-shell{display:block;overflow:visible}.gp-side{padding:12px 13px 9px}.gp-brand{min-height:58px;padding:0 3px 9px;border:0}.gp-brand-logo{max-width:145px;height:49px}.gp-brand b{font-size:10px}.gp-brand small{font-size:9px}.gp-nav button{font-size:11px;padding:10px 12px}.gp-main{min-height:calc(100vh - 90px)}.gp-top{min-height:70px;padding:12px 16px}.gp-top h1{font-size:20px}.gp-content{padding:14px 11px 36px}.gp-hero{min-height:220px;padding:22px 20px;border-radius:15px}.gp-hero h2{font-size:23px}.gp-hero p{font-size:12px}.gp-kpis{gap:8px;margin:12px 0}.gp-kpis article{padding:13px}.gp-kpis small{font-size:9px}.gp-kpis b{font-size:21px}.gp-card{padding:17px 15px;border-radius:13px}.gp-card h3{font-size:15px}.gp-unit-head{padding:13px 11px;gap:9px}.gp-unit-title b{font-size:12px}.gp-unit-title small{font-size:10px}.gp-unit-progress{width:54px;font-size:10px}.gp-resource-list{padding:5px 10px 12px}.gp-resource-info b{font-size:12px}.gp-resource-info small{font-size:9px}.gp-resource .gp-secondary{font-size:10px}.gp-manage-form{grid-template-columns:1fr}.gp-manage-form .wide{grid-column:auto}.gp-manage-row{align-items:flex-start;flex-direction:column}.gp-exam-modal{max-height:94vh}.gp-exam-modal form>footer{align-items:stretch;flex-direction:column}.gp-exam-modal form>footer button{width:100%}.gp-record-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.login-container{margin:10px auto;padding:27px 20px}.logo-main{height:88px}}
