@@ -59,7 +59,7 @@ class CursoHebreoApp {
         container.innerHTML = `
           <div class="login-container fade-in">
             <div class="login-header">
-              <img src="mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main">
+              <img src="https://raw.githubusercontent.com/Rol123-m/Inscripci-n-al-curso-de-griego.-/main/assets/mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main">
               <h1>Curso de Hebreo Bíblico</h1>
               <p class="text-muted">Convocatoria académica 2027 · Vivos para Servir</p>
             </div>
