@@ -54,5 +54,5 @@ assert.match(examFunction, /attempt\.status === "graded"/, "El servidor debe rec
 assert.match(examFunction, /savedGrade/, "La recuperación de una entrega debe consultar la nota ya guardada.");
 assert.match(examFunction, /60000 \+ SUBMISSION_GRACE_MS/g, "El servidor debe aplicar el margen de entrega tanto al reanudar como al entregar.");
 assert.ok(html.includes("app.js?v=20261211-hebreo-pro-3"), "El HTML debe cargar el app.js actualizado.");
-assert.ok(html.includes("student-portal-hebreo.js?v=20261211-hebreo-tabs-1"), "El HTML debe cargar el portal actualizado.");
+assert.ok(html.includes("student-portal-hebreo.js?v=20261211-hebreo-logo-modal-2"), "El HTML debe cargar el portal actualizado.");
 console.log("OK: recursos locales, sintaxis JS, sesión persistente, aislamiento del curso, formularios y exámenes cronometrados.");
