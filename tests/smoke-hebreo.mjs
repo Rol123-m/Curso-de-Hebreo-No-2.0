@@ -28,6 +28,8 @@ assert.match(portal, /08991c19-1ae5-4189-aab1-403c046df2ff/, "El portal debe est
 assert.match(app, /hebreo-biblico/, "El inicio de sesión debe comprobar la matrícula de Hebreo.");
 assert.match(app, /auth\.getSession\(\)/, "El campus debe recuperar una sesión válida al recargar.");
 assert.match(app, /async cargarUsuarioAutenticado\(user, db\)/, "El acceso y la restauración deben validar la misma identidad y matrícula.");
+assert.match(app, /this\.__gpPortal\?\.destroy\(\)/, "Cerrar sesión debe detener los procesos del campus.");
+assert.match(portal, /destroy\(\)\{if\(this\.poller\)/, "El portal debe liberar intervalos y suscripciones al salir.");
 assert.match(client, /sb-zczssstnolqlcrdbgpzr-hebreo-2-auth-token/, "La sesión debe usar almacenamiento aislado de Hebreo.");
 assert.doesNotMatch(client, /service_role|sb_secret_/i, "Nunca exponer claves secretas en el frontend.");
 
@@ -45,6 +47,6 @@ assert.match(examFunction, /SUBMISSION_GRACE_MS = 5000/, "La entrega cronometrad
 assert.match(examFunction, /attempt\.status === "graded"/, "El servidor debe recuperar una calificación si el cliente perdió la respuesta.");
 assert.match(examFunction, /savedGrade/, "La recuperación de una entrega debe consultar la nota ya guardada.");
 assert.match(examFunction, /60000 \+ SUBMISSION_GRACE_MS/g, "El servidor debe aplicar el margen de entrega tanto al reanudar como al entregar.");
-assert.ok(html.includes("app.js?v=20261211-hebreo-pro-2"), "El HTML debe cargar el app.js actualizado.");
-assert.ok(html.includes("student-portal-hebreo.js?v=20261211-hebreo-pro-4"), "El HTML debe cargar el portal actualizado.");
+assert.ok(html.includes("app.js?v=20261211-hebreo-pro-3"), "El HTML debe cargar el app.js actualizado.");
+assert.ok(html.includes("student-portal-hebreo.js?v=20261211-hebreo-pro-5"), "El HTML debe cargar el portal actualizado.");
 console.log("OK: recursos locales, sintaxis JS, sesión persistente, aislamiento del curso, formularios y exámenes cronometrados.");
