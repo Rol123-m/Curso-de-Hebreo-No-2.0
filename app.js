@@ -3,8 +3,7 @@
 // CONFIGURACIÓN INICIAL
 // ================================
 const CONFIG = {
-    PASSWORD_UNICA: "hebreo2026",
-    CODIGO_ADMIN: "ADMIN2026",
+
     TOTAL_SEMANAS: 38,
     
     CURSO: {
@@ -48,115 +47,31 @@ class CursoHebreoApp {
         }
     }
 
-    verificarAutenticacion() {
-        try {
-            const usuario = localStorage.getItem('usuarioActual');
-            const autenticado = localStorage.getItem('autenticado');
-            
-            if (usuario && autenticado === 'true') {
-                this.usuarioActual = JSON.parse(usuario);
-                this.mostrarDashboard();
-            } else {
-                this.mostrarLogin();
-            }
-        } catch (error) {
-            console.error('Error en autenticación:', error);
-            this.mostrarLogin();
-        }
+    async verificarAutenticacion() {
+        localStorage.removeItem('usuarioActual');localStorage.removeItem('autenticado');
+        try{const ready=await window.VPS_SUPABASE_READY;await ready.client.auth.signOut();}catch(e){console.warn('Sesión pendiente de iniciar:',e.message);}
+        this.mostrarLogin();
     }
 
     mostrarLogin() {
         const container = document.getElementById('app-container');
         if (!container) return;
-        
         container.innerHTML = `
-            <div class="login-container fade-in">
-                <div class="login-header">
-                    <img src="mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23722F37%22/><text x=%2220%22 y=%2265%22 fill=%22white%22 font-size=%2250%22>📖</text></svg>'">
-                    <h1>Introducción a la Gramática Hebrea</h1>
-                    <p class="text-muted">Ministerio "Vivos para Servir"</p>
-                    <p class="text-muted"><small>Convocatoria académica 2027</small></p>
-                </div>
-                
-                <div class="form-group">
-                    <label for="tipoUsuario">
-                        <i class="fas fa-user-tag"></i> Acceder como:
-                    </label>
-                    <select id="tipoUsuario" class="form-control">
-                        <option value="">-- Selecciona --</option>
-                        <option value="estudiante">Estudiante</option>
-                        <option value="profesor">Profesor (Rolando Desdín)</option>
-                    </select>
-                </div>
-                
-                <div id="estudianteSection" class="d-none">
-                    <div class="form-group">
-                        <label for="estudianteSelect">
-                            <i class="fas fa-user"></i> Selecciona tu nombre:
-                        </label>
-                        <select id="estudianteSelect" class="form-control">
-                            <option value="">-- Selecciona tu nombre --</option>
-                            ${ESTUDIANTES.map(est => 
-                                `<option value="${est.id}">${est.id} - ${est.nombre}</option>`
-                            ).join('')}
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="userId">
-                            <i class="fas fa-key"></i> ID de usuario:
-                        </label>
-                        <input type="text" id="userId" class="form-control" 
-                               placeholder="Ingresa tu ID numérico">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="password">
-                            <i class="fas fa-lock"></i> Contraseña:
-                        </label>
-                        <input type="password" id="password" class="form-control" 
-                               placeholder="Ingresa la contraseña del curso">
-                    </div>
-                    
-                    <button onclick="app.loginEstudiante()" class="btn btn-block">
-                        <i class="fas fa-sign-in-alt"></i> Ingresar al Curso
-                    </button>
-                </div>
-                
-                <div id="profesorSection" class="d-none">
-                    <div class="form-group">
-                        <label for="profesorId">
-                            <i class="fas fa-key"></i> ID de Profesor:
-                        </label>
-                        <input type="text" id="profesorId" class="form-control" 
-                               placeholder="Ingresa tu ID (100)">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="profesorPassword">
-                            <i class="fas fa-lock"></i> Contraseña:
-                        </label>
-                        <input type="password" id="profesorPassword" class="form-control" 
-                               placeholder="Ingresa la contraseña">
-                    </div>
-                    
-                    <button onclick="app.loginProfesor()" class="btn btn-block btn-secondary">
-                        <i class="fas fa-sign-in-alt"></i> Ingresar como Profesor
-                    </button>
-                </div>
-                
-                <div id="loginError" class="alert alert-danger mt-20 d-none">
-                    <i class="fas fa-exclamation-circle"></i>
-                    <span id="errorText"></span>
-                </div>
+          <div class="login-container fade-in">
+            <div class="login-header">
+              <img src="mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main">
+              <h1>Curso de Hebreo Bíblico</h1>
+              <p class="text-muted">Convocatoria académica 2027 · Vivos para Servir</p>
             </div>
-        `;
-
-        // Agregar evento change al select
-        const tipoSelect = document.getElementById('tipoUsuario');
-        if (tipoSelect) {
-            tipoSelect.addEventListener('change', (e) => this.cambiarTipoUsuario(e));
-        }
+            <form id="vps-login-form">
+              <div class="form-group"><label for="vps-email">Correo electrónico</label><input id="vps-email" type="email" class="form-control" autocomplete="username" required></div>
+              <div class="form-group"><label for="vps-password">Contraseña</label><input id="vps-password" type="password" class="form-control" autocomplete="current-password" required></div>
+              <button type="submit" class="btn btn-block">Entrar a mi curso</button>
+              <p class="text-muted" style="margin-top:14px">El sistema detectará automáticamente tu matrícula y tus permisos.</p>
+            </form>
+            <div id="loginError" class="alert alert-danger mt-20 d-none"><span id="errorText"></span></div>
+          </div>`;
+        document.getElementById('vps-login-form').addEventListener('submit',e=>{e.preventDefault();this.loginEstudiante();});
     }
 
     cambiarTipoUsuario(event) {
@@ -176,64 +91,37 @@ class CursoHebreoApp {
         }
     }
 
-    loginEstudiante() {
-        try {
-            const estudianteId = parseInt(document.getElementById('estudianteSelect').value);
-            const userId = document.getElementById('userId').value.trim();
-            const password = document.getElementById('password').value;
-            
-            if (!estudianteId) {
-                this.mostrarError('Debes seleccionar tu nombre');
-                return;
-            }
-            
-            if (!userId) {
-                this.mostrarError('Debes ingresar tu ID numérico');
-                return;
-            }
-            
-            if (!password) {
-                this.mostrarError('Debes ingresar la contraseña');
-                return;
-            }
-            
-            if (userId !== estudianteId.toString()) {
-                this.mostrarError('El ID no coincide con el estudiante seleccionado');
-                return;
-            }
-            
-            if (password === CONFIG.PASSWORD_UNICA) {
-                const estudiante = ESTUDIANTES.find(e => e.id === estudianteId);
-                
-                if (!estudiante) {
-                    this.mostrarError('Estudiante no encontrado');
-                    return;
-                }
-                
-                const usuario = {
-                    id: estudianteId.toString(),
-                    nombre: estudiante.nombre,
-                    email: estudiante.email,
-                    telefono: estudiante.telefono,
-                    nacionalidad: estudiante.nacionalidad,
-                    fechaRegistro: new Date().toISOString(),
-                    rol: 'estudiante',
-                    esProfesor: false,
-                    progreso: this.obtenerProgresoUsuario(estudianteId.toString())
-                };
-                
-                localStorage.setItem('usuarioActual', JSON.stringify(usuario));
-                localStorage.setItem('autenticado', 'true');
-                
-                this.usuarioActual = usuario;
-                this.mostrarDashboard();
-            } else {
-                this.mostrarError('Contraseña incorrecta');
-            }
-        } catch (error) {
-            console.error('Error en login:', error);
-            this.mostrarError('Error al iniciar sesión');
-        }
+    async loginEstudiante() {
+        const email=document.getElementById('vps-email')?.value.trim();
+        const password=document.getElementById('vps-password')?.value;
+        if(!email||!password) return this.mostrarError('Escribe tu correo y contraseña.');
+        const button=document.querySelector('#vps-login-form button');
+        if(button){button.disabled=true;button.textContent='Verificando acceso…';}
+        try{
+            const ready=await window.VPS_SUPABASE_READY,db=ready.client;
+            const {data,error}=await db.auth.signInWithPassword({email,password});
+            if(error) throw error;
+            const user=data.user;
+            const {data:p,error:pe}=await db.from('profiles').select('id,full_name,email,role,direction_title,account_status,is_active').eq('id',user.id).single();
+            if(pe) throw pe;
+            if(!p.is_active||p.account_status!=='active') throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
+            if(p.role==='estudiante'){
+                const {data:rows,error:ee}=await db.from('enrollments').select('id,course_id,group_code,status,courses(id,slug,name)').eq('student_id',user.id).eq('status','active');
+                if(ee) throw ee;
+                const enrollment=(rows||[]).find(x=>x.courses?.slug==='hebreo-biblico');
+                if(!enrollment) throw new Error('Tu cuenta no tiene matrícula activa en Hebreo Bíblico.');
+                this.usuarioActual={id:user.id,nombre:p.full_name,email:p.email,rol:'estudiante',esProfesor:false,grupo:enrollment.group_code||'',grupoNombre:enrollment.group_code?'Grupo '+enrollment.group_code:'Hebreo Bíblico',progreso:this.obtenerProgresoUsuario(user.id)};
+            }else if(p.role==='profesor'||p.role==='direccion'){
+                const {data:assignments,error:ae}=await db.from('course_teachers').select('course_id,courses(id,slug,name)').eq('teacher_id',user.id);
+                if(ae) throw ae;
+                if(p.role==='profesor'&&!(assignments||[]).some(x=>x.courses?.slug==='hebreo-biblico')) throw new Error('No tienes asignación docente en Hebreo Bíblico.');
+                this.usuarioActual={id:user.id,nombre:p.full_name,email:p.email,rol:p.direction_title||p.role,esProfesor:true,permisos:['ver_todos','editar_contenido','ver_estadisticas']};
+            }else throw new Error('Tu cuenta no tiene un rol habilitado para este curso.');
+            this.usuarioActual.supabaseUserId=user.id;
+            localStorage.setItem('usuarioActual',JSON.stringify(this.usuarioActual));localStorage.setItem('autenticado','true');
+            this.mostrarDashboard();
+        }catch(error){await window.vpsSupabase?.auth.signOut();this.mostrarError(error.message||'No se pudo iniciar sesión.');}
+        finally{if(button){button.disabled=false;button.textContent='Entrar a mi curso';}}
     }
 
     loginProfesor() {
