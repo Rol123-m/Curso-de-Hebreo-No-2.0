@@ -241,11 +241,16 @@ class CursoHebreoApp {
     }
 
     async logout() {
-        await window.vpsSupabase?.auth.signOut();
-        localStorage.removeItem('usuarioActual');
-        localStorage.removeItem('autenticado');
-        this.usuarioActual = null;
-        this.mostrarLogin();
+        try { this.__gpPortal?.destroy(); } catch (error) { console.warn('No se pudo cerrar el seguimiento del campus:', error); }
+        this.__gpPortal = null;
+        try { await window.vpsSupabase?.auth.signOut(); }
+        catch (error) { console.warn('No se pudo cerrar la sesión remota:', error); }
+        finally {
+            localStorage.removeItem('usuarioActual');
+            localStorage.removeItem('autenticado');
+            this.usuarioActual = null;
+            this.mostrarLogin();
+        }
     }
 
     mostrarDashboard() {
