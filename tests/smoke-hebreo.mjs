@@ -28,7 +28,7 @@ assert.match(app, /hebreo-biblico/, "El inicio de sesión debe comprobar la matr
 assert.match(client, /sb-zczssstnolqlcrdbgpzr-hebreo-2-auth-token/, "La sesión debe usar almacenamiento aislado de Hebreo.");
 assert.doesNotMatch(client, /service_role|sb_secret_/i, "Nunca exponer claves secretas en el frontend.");
 
-const loginForm = html.match(/<form id="vps-login-form">[\s\S]*?<\/form>/i)?.[0] ?? "";
+const loginForm = app.match(/<form id="vps-login-form">[\s\S]*?<\/form>/i)?.[0] ?? "";
 assert.ok(loginForm, "No se encontró el formulario de acceso.");
 assert.match(loginForm, /id="vps-username" type="text"/, "El acceso debe pedir nombre de usuario.");
 assert.doesNotMatch(loginForm, /type="email"/i, "El acceso no debe pedir correo.");
