@@ -95,11 +95,35 @@ Deno.serve(async (req: Request) => {
       const answers = Array.isArray(body?.answers) ? body.answers : [];
       if (!attemptId) return json({ error: "No se indicó el intento." }, 400);
       const { data: attempt, error: attemptError } = await admin.from("exam_attempts")
-        .select("id,exam_id,course_id,student_id,status,started_at").eq("id", attemptId).eq("student_id", profile.id).maybeSingle();
-      if (attemptError || !attempt || attempt.status !== "in_progress") return json({ error: "Este intento ya no está disponible." }, 409);
+        .select("id,exam_id,course_id,student_id,status,started_at,score,max_score,answers").eq("id", attemptId).eq("student_id", profile.id).maybeSingle();
+      if (attemptError || !attempt) return json({ error: "Este intento no está disponible." }, 409);
       const { data: exam, error: examError } = await admin.from("exams")
         .select("id,title,time_limit_minutes,passing_score").eq("id", attempt.exam_id).maybeSingle();
       if (examError || !exam) return json({ error: "No se encontró la evaluación." }, 404);
+
+      // Reintento idempotente: si el servidor ya calificó pero la respuesta de red se perdió,
+      // devuelve la nota existente y repara una nota faltante sin volver a calificar.
+      if (attempt.status === "graded") {
+        const { data: savedGrade, error: savedGradeError } = await admin.from("grades")
+          .select("points,points_possible,feedback").eq("exam_attempt_id", attemptId).maybeSingle();
+        if (savedGradeError) throw savedGradeError;
+        const score = Number(savedGrade?.points ?? attempt.score) || 0;
+        const maxScore = Number(savedGrade?.points_possible ?? attempt.max_score) || 0;
+        if (!savedGrade) {
+          const percentage = maxScore ? Math.round(score / maxScore * 100) : 0;
+          const passed = exam.passing_score == null || percentage >= Number(exam.passing_score);
+          const { error: repairError } = await admin.from("grades").insert({
+            course_id: attempt.course_id, student_id: profile.id, exam_attempt_id: attemptId,
+            title: exam.title, points: score, points_possible: maxScore,
+            feedback: passed ? "Aprobado · calificación automática." : "No aprobado · calificación automática.",
+          });
+          if (repairError) throw repairError;
+        }
+        const percentage = maxScore ? Math.round(score / maxScore * 100) : 0;
+        const passed = exam.passing_score == null || percentage >= Number(exam.passing_score);
+        return json({ success: true, score, max_score: maxScore, percentage, passed, passing_score: exam.passing_score, message: "La evaluación ya estaba entregada y su resultado ha sido recuperado." });
+      }
+      if (attempt.status !== "in_progress") return json({ error: "Este intento ya no está disponible." }, 409);
       if (exam.time_limit_minutes && Date.now() > new Date(attempt.started_at).getTime() + exam.time_limit_minutes * 60000 + SUBMISSION_GRACE_MS) {
         await admin.from("exam_attempts").update({ status: "expired", submitted_at: new Date().toISOString() }).eq("id", attemptId).eq("status", "in_progress");
         return json({ error: "El tiempo de la evaluación terminó; el intento quedó cerrado." }, 409);
