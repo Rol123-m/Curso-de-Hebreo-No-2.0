@@ -12,27 +12,16 @@ const CONFIG = {
         profesor: "Rolando Y. Desdín García",
         email: "lenguasbiblicasmvps@gmail.com",
         telefono: "+53 58169444",
-        inicio: "3 de marzo, 2026"
+        inicio: "Convocatoria 2027"
     }
 };
 
 // ================================
 // DATOS DE ESTUDIANTES
 // ================================
-const ESTUDIANTES = [
-    { id: 1, nombre: "Raydel Ramón Toranzo Hidalgo", email: "raydelrth@icloud.com", telefono: "58371320", nacionalidad: "Cuba" },
-    { id: 2, nombre: "Hector Fernández Valdes", email: "fernandezdahector9@gmail.com", telefono: "58852731", nacionalidad: "Cuba" },
-    { id: 3, nombre: "Ernesto Abraham Reyna Rojas", email: "ernesto.reyn41999@gmail.com", telefono: "59491040", nacionalidad: "Cuba" },
-    { id: 4, nombre: "Lesyani Nieves Sánchez Ramírez", email: "lesyanisanchez1996@gmail.com", telefono: "58587605", nacionalidad: "Cuba" },
-    { id: 5, nombre: "Yurleidy Dominguez Vega", email: "yurleidydominguez@gmail.com", telefono: "58799817", nacionalidad: "Cuba" },
-    { id: 6, nombre: "Daniel Ramírez López", email: "danielramirezlopez909@gmail.com", telefono: "50434920", nacionalidad: "Cuba" },
-    { id: 7, nombre: "Marcos Gonzalez Gonzalez", email: "socram98gg@gmail.com", telefono: "52454259", nacionalidad: "Cuba" },
-    { id: 8, nombre: "Carlos Alberto Dixon Magaña", email: "cdixonmagana@gmail.com", telefono: "52491097", nacionalidad: "Cuba" },
-    { id: 9, nombre: "Juan Miguel Gongora Téllez", email: "juansigongora797@gmail.com", telefono: "58248023", nacionalidad: "Cuba" },
-    { id: 10, nombre: "Alexei Lores Lamorú", email: "alexei850113@gmail.com", telefono: "54095537", nacionalidad: "Cuba" },
-    { id: 11, nombre: "Yordanka Álvarez Pérez.", email: "alvarezyordanka1@gmail.com", telefono: "58169444", nacionalidad: "Cuba" },
-    { id: 12, nombre: "Reidel Verdecia.", email: "reidel@gmail.com", telefono: "54087652", nacionalidad: "Cuba" }
-];
+// El alumnado de ciclos anteriores no se migra al curso 2027.
+// Las nuevas matrículas se gestionarán desde la plataforma unificada.
+const ESTUDIANTES = [];
 
 const PROFESOR = {
     id: 100,
@@ -86,7 +75,7 @@ class CursoHebreoApp {
                     <img src="mas%20logos.jpeg" alt="Ministerio Vivos para Servir" class="logo-main" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23722F37%22/><text x=%2220%22 y=%2265%22 fill=%22white%22 font-size=%2250%22>📖</text></svg>'">
                     <h1>Introducción a la Gramática Hebrea</h1>
                     <p class="text-muted">Ministerio "Vivos para Servir"</p>
-                    <p class="text-muted"><small>Inicio: 3 de marzo, 2026</small></p>
+                    <p class="text-muted"><small>Convocatoria académica 2027</small></p>
                 </div>
                 
                 <div class="form-group">
@@ -425,7 +414,7 @@ class CursoHebreoApp {
             const semanasDesbloqueadas = JSON.parse(localStorage.getItem(`semanasDesbloqueadas_${this.usuarioActual.id}`) || '[]');
             const semanasCompletadas = JSON.parse(localStorage.getItem(`semanasCompletadas_${this.usuarioActual.id}`) || '[]');
             
-            const fechaInicio = new Date(2026, 2, 3);
+            const fechaInicio = new Date(2027, 0, 1);
             const hoy = new Date();
             const diffDias = Math.floor((hoy - fechaInicio) / (1000 * 60 * 60 * 24));
             const semanaActual = Math.min(Math.max(Math.floor(diffDias / 7) + 1, 1), CONFIG.TOTAL_SEMANAS);
@@ -584,7 +573,7 @@ class CursoHebreoApp {
                         <div class="control-group">
                             <h4><i class="fas fa-calendar-alt"></i> Configurar Fecha de Inicio</h4>
                             <input type="date" id="fechaInicio" class="form-control mt-10" 
-                                   value="2026-03-03">
+                                   value="2027-01-01">
                             <button onclick="app.configurarFechaInicio()" class="btn btn-secondary mt-10">
                                 <i class="fas fa-save"></i> Establecer Fecha
                             </button>
