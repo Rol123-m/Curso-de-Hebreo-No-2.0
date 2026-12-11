@@ -56,6 +56,7 @@ class CursoHebreoApp {
     mostrarLogin() {
         const container = document.getElementById('app-container');
         if (!container) return;
+        document.body.classList.remove('gp-campus-active');
         container.innerHTML = `
           <div class="login-container fade-in">
             <div class="login-header">
