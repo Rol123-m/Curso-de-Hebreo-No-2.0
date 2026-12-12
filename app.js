@@ -70,57 +70,35 @@ class CursoHebreoApp {
 
     async cargarUsuarioAutenticado(user, db) {
         if (!user?.id) throw new Error('No se pudo identificar la cuenta.');
-        const { data: profile, error: profileError } = await db
-            .from('profiles')
-            .select('id,full_name,email,role,direction_title,account_status,is_active')
-            .eq('id', user.id)
-            .single();
-        if (profileError) throw profileError;
-        if (!profile.is_active || profile.account_status !== 'active') {
-            throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
-        }
-
-        if (profile.role === 'estudiante') {
-            const { data: enrollments, error: enrollmentError } = await db
-                .from('enrollments')
-                .select('id,course_id,group_code,status,courses(id,slug,name)')
-                .eq('student_id', user.id)
-                .eq('status', 'active');
-            if (enrollmentError) throw enrollmentError;
-            const enrollment = (enrollments || []).find(row => row.courses?.slug === 'hebreo-biblico');
-            if (!enrollment) throw new Error('Tu cuenta no tiene matrícula activa en Hebreo Bíblico.');
-            this.usuarioActual = {
-                id: user.id,
-                nombre: profile.full_name,
-                email: profile.email,
-                rol: 'estudiante',
-                esProfesor: false,
-                grupo: enrollment.group_code || '',
-                grupoNombre: enrollment.group_code ? 'Grupo ' + enrollment.group_code : 'Hebreo Bíblico',
-                progreso: this.obtenerProgresoUsuario(user.id)
-            };
-        } else if (profile.role === 'profesor' || profile.role === 'direccion') {
-            const { data: assignments, error: assignmentError } = await db
-                .from('course_teachers')
-                .select('course_id,courses(id,slug,name)')
-                .eq('teacher_id', user.id);
-            if (assignmentError) throw assignmentError;
-            if (profile.role === 'profesor' && !(assignments || []).some(row => row.courses?.slug === 'hebreo-biblico')) {
-                throw new Error('No tienes asignación docente en Hebreo Bíblico.');
-            }
-            this.usuarioActual = {
-                id: user.id,
-                nombre: profile.full_name,
-                email: profile.email,
-                rol: profile.direction_title || profile.role,
-                esProfesor: true,
-                permisos: ['ver_todos', 'editar_contenido', 'ver_estadisticas']
-            };
-        } else {
-            throw new Error('Tu cuenta no tiene un rol habilitado para este curso.');
-        }
-        this.usuarioActual.supabaseUserId = user.id;
+        const {data:profile,error:profileError}=await db.from('profiles').select('id,full_name,email,role,direction_title,account_status,is_active').eq('id',user.id).single();
+        if(profileError)throw profileError;
+        if(!profile||!profile.is_active||profile.account_status!=='active')throw new Error('Tu cuenta está inactiva. Contacta con Dirección.');
+        let availableCourses=[];
+        if(profile.role==='estudiante'){
+            const {data:rows,error}=await db.from('enrollments').select('id,course_id,group_code,status,courses(id,slug,name)').eq('student_id',user.id).eq('status','active');
+            if(error)throw error;
+            availableCourses=(rows||[]).filter(r=>['griego-koine','hebreo-biblico'].includes(r.courses?.slug)).map(r=>({id:r.course_id,slug:r.courses.slug,name:r.courses.name,group_code:r.group_code||''}));
+            const enrollment=availableCourses.find(r=>r.slug==='hebreo-biblico');
+            if(!enrollment)throw new Error('Tu cuenta no tiene matrícula activa en Hebreo Bíblico.');
+            this.usuarioActual={id:user.id,nombre:profile.full_name,email:profile.email,rol:'estudiante',esProfesor:false,grupo:enrollment.group_code,grupoNombre:enrollment.group_code?(CONFIG.GRUPOS?.[enrollment.group_code]?.nombre||'Grupo '+enrollment.group_code):'Hebreo Bíblico',progreso:this.obtenerProgresoUsuario(user.id)};
+        }else if(profile.role==='profesor'||profile.role==='direccion'){
+            const {data:rows,error}=await db.from('course_teachers').select('course_id,courses(id,slug,name)').eq('teacher_id',user.id);
+            if(error)throw error;
+            availableCourses=profile.role==='direccion'?[{slug:'griego-koine',name:'Griego Koiné'},{slug:'hebreo-biblico',name:'Hebreo Bíblico'}]:(rows||[]).filter(r=>['griego-koine','hebreo-biblico'].includes(r.courses?.slug)).map(r=>({id:r.course_id,slug:r.courses.slug,name:r.courses.name}));
+            if(profile.role==='profesor'&&!availableCourses.some(r=>r.slug==='hebreo-biblico'))throw new Error('No tienes asignación docente en Hebreo Bíblico.');
+            this.usuarioActual={id:user.id,nombre:profile.full_name,email:profile.email,rol:profile.direction_title||profile.role,esProfesor:true,grupos:['ALFA','BETA','GAMMA'],permisos:['ver_todos_grupos','editar_contenido','ver_estadisticas']};
+        }else throw new Error('Tu cuenta no tiene un rol habilitado para este curso.');
+        this.usuarioActual.supabaseUserId=user.id;
+        this.usuarioActual.cursoActual='hebreo-biblico';
+        this.usuarioActual.cursosDisponibles=availableCourses;
+        localStorage.setItem('usuarioActual',JSON.stringify(this.usuarioActual));
+        localStorage.setItem('autenticado','true');
         return this.usuarioActual;
+    }
+
+    generarSelectorCursos() {
+        if(!(this.usuarioActual?.cursosDisponibles||[]).some(r=>r.slug==='griego-koine'))return '';
+        return `<label class="vps-course-switch"><span>CAMBIAR ASIGNATURA</span><select aria-label="Cambiar asignatura" onchange="if(this.value)location.href=this.value"><option value="">Hebreo Bíblico</option><option value="https://rol123-m.github.io/Curso-de-Griego-No-3.0/">Griego Koiné</option></select></label>`;
     }
 
     mostrarLogin() {
@@ -283,6 +261,7 @@ class CursoHebreoApp {
                     </div>
                     
                     <div class="user-actions">
+                        ${this.generarSelectorCursos()}
                         <button onclick="app.logout()" class="btn btn-danger">
                             <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                         </button>
