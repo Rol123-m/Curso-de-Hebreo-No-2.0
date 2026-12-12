@@ -1,16 +1,21 @@
 {
-  "id": "./",
-  "name": "Lenguas Bíblicas — Vivos para Servir",
-  "short_name": "Lenguas Bíblicas",
-  "description": "Plataformas de estudio de Griego Koiné y Hebreo Bíblico.",
+  "id": "/Curso-de-Hebreo-No-2.0/",
+  "name": "Hebreo Bíblico · Vivos para Servir",
+  "short_name": "Hebreo Bíblico",
+  "description": "Campus académico de Hebreo Bíblico del ministerio Vivos para Servir.",
   "lang": "es",
-  "start_url": "./index.html?source=pwa",
-  "scope": "./",
+  "start_url": "/Curso-de-Hebreo-No-2.0/index.html?source=pwa",
+  "scope": "/Curso-de-Hebreo-No-2.0/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f5f7fb",
-  "theme_color": "#102f60",
+  "theme_color": "#722f37",
   "icons": [
-    {"src":"./icon-lenguas.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+    {
+      "src": "/Curso-de-Hebreo-No-2.0/icon-lenguas.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
