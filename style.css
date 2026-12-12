@@ -2029,3 +2029,11 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
 .gp-resource-course-head .gp-unit-head-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto}
 .gp-unit-head-actions button{border:1px solid #dfe7ee;border-radius:8px;background:white;color:#31536f;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}
 @media(max-width:760px){.gp-modal-backdrop{padding:0!important}.gp-modal{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}.gp-modal>header{padding:12px 14px}.gp-modal>footer{padding:9px 10px}.gp-modal>footer>span{display:none}.gp-modal-actions{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}.gp-modal-actions button,.gp-modal-actions a{min-width:0;text-align:center;font-size:11px}.gp-unit-editor-grid{grid-template-columns:1fr}.gp-unit-live-preview{order:-1}.gp-unit-head-actions{width:100%;margin-left:0!important}.gp-unit-head-actions button{flex:1}}
+
+/* Modal de lectura del contenido semanal — escritorio y móvil */
+.modal-content-fullscreen{width:min(96vw,1680px)!important;max-width:none!important;height:min(94dvh,1100px)!important;max-height:94dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:clamp(14px,2vw,28px)!important}
+.modal-content-fullscreen h3{flex:0 0 auto;margin:0 42px 14px 0}
+.modal-content-fullscreen .iframe-container{flex:1 1 auto!important;min-height:0!important;width:100%!important;height:auto!important;overflow:hidden!important}
+.modal-content-fullscreen .iframe-container iframe{display:block;width:100%!important;height:100%!important;min-height:0!important;border:0!important}
+.modal-content-fullscreen .close-modal{position:absolute;top:14px;right:16px;z-index:3}
+@media(max-width:700px){.modal{padding:0!important;align-items:stretch!important}.modal-content-fullscreen{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:14px!important}.modal-content-fullscreen .iframe-container{height:auto!important}}
