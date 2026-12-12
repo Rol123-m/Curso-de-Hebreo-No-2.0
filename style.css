@@ -1995,3 +1995,8 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
  .gp-exam{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:380px){.gp-unit-title b{font-size:12px}.gp-resource-info b{font-size:11px}.gp-resource button{padding:7px 9px!important}}
+
+.gp-question-workspace{position:fixed!important;z-index:95!important;inset:4vh 4vw!important;width:auto!important;max-width:1080px!important;max-height:92dvh!important;margin:auto!important;overflow:auto!important;background:#fff!important;box-shadow:0 0 0 100vmax rgba(9,25,42,.58),0 24px 80px rgba(9,25,42,.25)!important;border-radius:18px!important;padding:24px!important}
+.gp-question-workspace .gp-tool-heading{position:sticky;top:-24px;z-index:2;padding:8px 0 14px;background:#fff;border-bottom:1px solid #edf1f5}
+.gp-question-workspace .gp-tool-heading>button{margin-left:auto}
+@media(max-width:760px){.gp-question-workspace{inset:8px!important;max-height:calc(100dvh - 16px)!important;padding:15px!important;border-radius:15px!important}.gp-question-workspace .gp-tool-heading{top:-15px}}
