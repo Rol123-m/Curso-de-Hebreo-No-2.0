@@ -269,11 +269,13 @@ class CursoHebreoApp {
                     </div>
                     
                     <div class="user-actions">
-                        ${this.generarSelectorCursos()}
                         <button onclick="app.logout()" class="btn btn-danger">
                             <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                         </button>
                     </div>
+                </div>
+                <div class="campus-course-nav">
+                    ${this.generarSelectorCursos()}
                 </div>
                 
                 ${!esProfesor ? this.generarResumenProgreso(progreso) : ''}
