@@ -99,12 +99,7 @@ class CursoHebreoApp {
     }
 
     generarSelectorCursos() {
-        const u = this.usuarioActual || {};
-        const rol = String(u.rol || u.role || '').toLowerCase();
-        const esDireccion = rol.includes('direccion') || rol.includes('director') || (u.esProfesor && rol.includes('general'));
-        const disponibles = u.cursosDisponibles || [];
-        const tieneOtroCurso = esDireccion || disponibles.some(r => r.slug === 'griego-koine');
-        if (!tieneOtroCurso) return '';
+        // El campus comparte credenciales: el selector no depende de matrícula ni de asignación docente.
         return `<label class="vps-course-switch vps-course-switch--hebreo-biblico" aria-label="Cambiar entre cursos">
             <span>CAMBIAR ASIGNATURA</span>
             <select aria-label="Cambiar asignatura" onchange="if(this.value)window.location.assign(this.value)">
