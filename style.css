@@ -2116,3 +2116,39 @@ body:has(.gp-shell) .gp-hero{background:linear-gradient(125deg,#722f37 0%,#4a1c2
 body:has(.gp-shell) .gp-hero h2,body:has(.gp-shell) .gp-hero p,body:has(.gp-shell) .gp-hero small{color:#fff!important}
 body:has(.gp-shell) .gp-hero-art{background:#ffffff18!important;color:#fff!important}
 
+
+/* Rediseño visual Hebreo Bíblico · vino, marfil y cobre */
+body:has(.gp-shell){background:#f4eeee!important;color:#30282a!important}
+body:has(.gp-shell) .gp-shell{background:#f4eeee!important;color:#30282a!important}
+body:has(.gp-shell) .gp-side{background:linear-gradient(165deg,#35191f 0%,#54252d 52%,#713640 100%)!important;color:#fff!important;border-right:1px solid #6e3a42}
+body:has(.gp-shell) .gp-brand{border-bottom:1px solid #ffffff24!important}
+body:has(.gp-shell) .gp-brand b{color:#fff!important;letter-spacing:1.5px}
+body:has(.gp-shell) .gp-brand small,body:has(.gp-shell) .gp-user small{color:#e2c9c8!important}
+body:has(.gp-shell) .gp-avatar{background:#c18a72!important;color:#35191f!important}
+body:has(.gp-shell) .gp-nav button{color:#e8d7d5!important;border-radius:11px!important;transition:background .18s ease,color .18s ease}
+body:has(.gp-shell) .gp-nav button span{color:#d5a99b!important}
+body:has(.gp-shell) .gp-nav button.active{background:linear-gradient(90deg,#ffffff20,#ffffff0b)!important;color:#fff!important;box-shadow:inset 3px 0 #d7ad78!important}
+body:has(.gp-shell) .gp-nav button.active span{color:#f0c995!important}
+body:has(.gp-shell) .gp-nav button:hover{background:#ffffff16!important;color:#fff!important}
+body:has(.gp-shell) .gp-greek-motto{color:#e4c5ae!important}
+body:has(.gp-shell) .gp-logout{border-color:#ffffff40!important;background:#ffffff0c!important;color:#fff!important}
+body:has(.gp-shell) .gp-side-bottom>small{color:#d2b9b8!important}
+body:has(.gp-shell) .gp-main,body:has(.gp-shell) .gp-content{background:#f4eeee!important}
+body:has(.gp-shell) .gp-top{background:linear-gradient(110deg,#fffdfb 0%,#f4e9e8 100%)!important;border-bottom:1px solid #e6d4d2!important;box-shadow:0 4px 18px #4a20200a}
+body:has(.gp-shell) .gp-top h1{color:#51242c!important}
+body:has(.gp-shell) .gp-top>div>small{color:#98635c!important}
+body:has(.gp-shell) .gp-live{background:#e7f2eb!important;color:#376b50!important;border:1px solid #cfe4d6!important}
+body:has(.gp-shell) .gp-hero{background:linear-gradient(120deg,#54252d 0%,#713640 70%,#96604f 100%)!important;box-shadow:0 14px 34px #54252d24!important}
+body:has(.gp-shell) .gp-hero-art{background:#ffffff18!important;border:1px solid #ffffff20!important}
+body:has(.gp-shell) .gp-card,body:has(.gp-shell) .gp-kpis>article,body:has(.gp-shell) .gp-unit,body:has(.gp-shell) .gp-notice{background:#fffdfb!important;border-color:#eadbd8!important;box-shadow:0 5px 18px #54252d0b!important}
+body:has(.gp-shell) .gp-card h3,body:has(.gp-shell) .gp-kpis article b{color:#51242c!important}
+body:has(.gp-shell) .gp-meter{background:#f0e2df!important}
+body:has(.gp-shell) .gp-meter i{background:linear-gradient(90deg,#8b4650,#bd856e)!important}
+body:has(.gp-shell) .gp-mobile-nav{background:#472029!important;border-top:1px solid #75434a!important}
+body:has(.gp-shell) .gp-mobile-nav button{color:#e8d7d5!important}
+body:has(.gp-shell) .gp-mobile-nav button.active{color:#f0c995!important;background:#ffffff14!important}
+body:has(.gp-shell) .gp-course-switch{display:flex!important;align-items:center;gap:8px;margin-left:auto;padding:5px 6px 5px 12px;border:1px solid #e4d0ce;border-radius:13px;background:#fffdfb;box-shadow:0 4px 14px #54252d12;max-width:100%}
+body:has(.gp-shell) .gp-course-switch>span{font-size:9px;font-weight:850;letter-spacing:.09em;color:#8a5557;white-space:nowrap}
+body:has(.gp-shell) .gp-course-switch select{appearance:none;min-height:36px;max-width:210px;border:0;border-radius:9px;padding:7px 34px 7px 12px;background:#54252d;color:#fff;font-size:12px;font-weight:750;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+body:has(.gp-shell) .gp-course-switch select:focus{outline:3px solid #c99c82;outline-offset:2px}
+@media(max-width:600px){body:has(.gp-shell) .gp-course-switch{width:100%;box-sizing:border-box;justify-content:space-between;margin:5px 0 0;padding:6px 7px 6px 11px}body:has(.gp-shell) .gp-course-switch select{flex:1;max-width:none}}
