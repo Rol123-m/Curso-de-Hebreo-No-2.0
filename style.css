@@ -2049,8 +2049,29 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
 .dashboard-header .user-actions{align-items:center;gap:12px}
 @media(max-width:680px){.vps-course-switch{width:100%;min-width:0}.vps-course-switch select{max-width:none}}
 
-/* Identidad cromática hebrea: forzar rojo vino en componentes principales */
-:root{--primary:#722f37!important;--primary-dark:#4a1c22!important;--primary-light:#a45a5a!important;--accent:#b22222!important;--gradient-primary:linear-gradient(135deg,#722f37 0%,#4a1c22 100%)!important;--gradient-accent:linear-gradient(135deg,#b22222 0%,#8b1a1a 100%)!important}
-body{--primary:#722f37!important;--primary-dark:#4a1c22!important;--primary-light:#a45a5a!important;--accent:#b22222!important}
-h1,h2,h3,h4,.section-title i,.btn:not(.btn-success):not(.btn-danger),.nav-link.active,.week-card.active,.progress-number{--primary:#722f37;color:var(--primary)!important}
-.btn:not(.btn-success):not(.btn-danger),.login-container::before,.week-card.active,.progress-fill,.progress-bar-fill{background:var(--gradient-primary)!important}
+
+/* PALETA HEBREA ORIGINAL: fondos y superficies en rojo vino.
+   Se conservan los colores de texto y los estados semánticos (éxito/error). */
+:root {
+  --primary:#722f37; --primary-dark:#4a1c22; --primary-light:#a45a5a;
+  --accent:#b22222;
+  --gradient-primary:linear-gradient(135deg,#722f37 0%,#4a1c22 100%);
+  --gradient-accent:linear-gradient(135deg,#b22222 0%,#8b1a1a 100%);
+  --shadow-sm:0 2px 8px rgba(114,47,55,.08);
+  --shadow-md:0 4px 20px rgba(114,47,55,.12);
+  --shadow-lg:0 8px 30px rgba(114,47,55,.16);
+}
+body { background:linear-gradient(135deg,#fffafa 0%,#f8eeee 52%,#f1e2e4 100%); }
+.login-container::before,.dashboard-header::before,.progress-summary::before,
+.weeks-section::before,.admin-panel::before { background:var(--gradient-primary)!important; }
+.btn:not(.btn-success):not(.btn-danger):not(.btn-info) { background:var(--gradient-primary)!important; }
+.user-avatar,.week-card.current .week-badge,.week-card .week-badge,
+.progress-fill,.progress-bar-fill,.progress-card::before,.week-card::before {
+  background:var(--gradient-primary)!important;
+}
+.week-card.current,.week-card.active { background:rgba(114,47,55,.10)!important; border-color:#a45a5a!important; }
+.week-card.completed { background:rgba(39,174,96,.05)!important; }
+.section-title i { background:rgba(114,47,55,.12)!important; }
+.form-control:focus { border-color:#a45a5a!important; box-shadow:0 0 0 4px rgba(114,47,55,.15),var(--shadow-md)!important; }
+.vps-course-switch { border-color:#e7c9cc!important;border-left-color:#8b343d!important; }
+.vps-course-switch select { background:#fbefef!important;color:#5c2028!important; }
