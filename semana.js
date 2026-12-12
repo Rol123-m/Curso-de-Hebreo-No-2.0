@@ -1087,7 +1087,7 @@ class SemanaManager {
         
         this.marcarRecursoCompletado(indice);
         
-        if (tipo === 'video' || tipo === 'pdf') {
+        if (tipo === 'video' || tipo === 'pdf' || this.usuario?.esProfesor || this.usuario?.rol === 'profesor') {
             this.abrirModal(recurso.titulo, recurso.url);
         } else {
             window.open(recurso.url, '_blank');
@@ -1108,11 +1108,11 @@ class SemanaManager {
         const modal = document.createElement('div');
         modal.className = 'modal active';
         modal.innerHTML = `
-            <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-content modal-content-fullscreen">
                 <span class="close-modal" onclick="this.parentElement.parentElement.remove()">&times;</span>
                 <h3>${titulo}</h3>
                 <div class="iframe-container">
-                    <iframe src="${url}" allowfullscreen></iframe>
+                    <iframe src="${url}" title="${titulo}" allowfullscreen loading="eager"></iframe>
                 </div>
             </div>
         `;
