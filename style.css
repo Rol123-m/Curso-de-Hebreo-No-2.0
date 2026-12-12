@@ -2048,3 +2048,9 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
 .vps-course-switch select:focus{box-shadow:0 0 0 3px #8b343d22!important}
 .dashboard-header .user-actions{align-items:center;gap:12px}
 @media(max-width:680px){.vps-course-switch{width:100%;min-width:0}.vps-course-switch select{max-width:none}}
+
+/* Identidad cromática hebrea: forzar rojo vino en componentes principales */
+:root{--primary:#722f37!important;--primary-dark:#4a1c22!important;--primary-light:#a45a5a!important;--accent:#b22222!important;--gradient-primary:linear-gradient(135deg,#722f37 0%,#4a1c22 100%)!important;--gradient-accent:linear-gradient(135deg,#b22222 0%,#8b1a1a 100%)!important}
+body{--primary:#722f37!important;--primary-dark:#4a1c22!important;--primary-light:#a45a5a!important;--accent:#b22222!important}
+h1,h2,h3,h4,.section-title i,.btn:not(.btn-success):not(.btn-danger),.nav-link.active,.week-card.active,.progress-number{--primary:#722f37;color:var(--primary)!important}
+.btn:not(.btn-success):not(.btn-danger),.login-container::before,.week-card.active,.progress-fill,.progress-bar-fill{background:var(--gradient-primary)!important}
