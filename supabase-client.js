@@ -14,7 +14,7 @@
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: true,
-      storageKey: "sb-zczssstnolqlcrdbgpzr-hebreo-2-auth-token"
+      storageKey: "sb-zczssstnolqlcrdbgpzr-campus-auth-token"
     }
   });
 
