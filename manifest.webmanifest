@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Lenguas Bíblicas — Vivos para Servir",
+  "short_name": "Lenguas Bíblicas",
+  "description": "Plataformas de estudio de Griego Koiné y Hebreo Bíblico.",
+  "lang": "es",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fb",
+  "theme_color": "#102f60",
+  "icons": [
+    {"src":"./icon-lenguas.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
