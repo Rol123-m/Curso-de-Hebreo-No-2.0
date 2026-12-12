@@ -99,14 +99,15 @@ class CursoHebreoApp {
     }
 
     generarSelectorCursos() {
-        const disponibles = this.usuarioActual?.cursosDisponibles || [];
-        const esDireccion = ['direccion','director_general'].includes(this.usuarioActual?.rol) ||
-            ['direccion','director_general'].includes(this.usuarioActual?.role);
+        const u = this.usuarioActual || {};
+        const rol = String(u.rol || u.role || '').toLowerCase();
+        const esDireccion = rol.includes('direccion') || rol.includes('director') || (u.esProfesor && rol.includes('general'));
+        const disponibles = u.cursosDisponibles || [];
         const tieneOtroCurso = esDireccion || disponibles.some(r => r.slug === 'griego-koine');
         if (!tieneOtroCurso) return '';
         return `<label class="vps-course-switch vps-course-switch--hebreo-biblico" aria-label="Cambiar entre cursos">
             <span>CAMBIAR ASIGNATURA</span>
-            <select aria-label="Cambiar asignatura" onchange="if(this.value)location.href=this.value">
+            <select aria-label="Cambiar asignatura" onchange="if(this.value)window.location.assign(this.value)">
                 <option value="" selected>Hebreo Bíblico · actual</option>
                 <option value="https://rol123-m.github.io/Curso-de-Griego-No-3.0/">Griego Koiné</option>
             </select>
