@@ -2075,3 +2075,24 @@ body { background:linear-gradient(135deg,#fffafa 0%,#f8eeee 52%,#f1e2e4 100%); }
 .form-control:focus { border-color:#a45a5a!important; box-shadow:0 0 0 4px rgba(114,47,55,.15),var(--shadow-md)!important; }
 .vps-course-switch { border-color:#e7c9cc!important;border-left-color:#8b343d!important; }
 .vps-course-switch select { background:#fbefef!important;color:#5c2028!important; }
+
+
+/* Hebreo Bíblico: identidad visual roja aplicada a FONDOS, no al color de letra */
+body{background:linear-gradient(135deg,#fff8f8 0%,#f7e8e9 55%,#efd9dc 100%)!important}
+.dashboard-header{background:linear-gradient(120deg,#722f37 0%,#4a1c22 100%)!important;border-color:#8e4850!important}
+.dashboard-header h2,.dashboard-header p,.dashboard-header .text-muted{color:#fff!important}
+.dashboard-header::before{background:#b96c72!important}
+.progress-summary,.weeks-section,.admin-panel{background:#fff7f7!important;border:1px solid #e7c7ca!important}
+.progress-card,.week-card,.control-group{background:#fff!important;border-color:#e8cdd0!important}
+.week-card.current,.week-card.active{background:#f4dfe1!important;border-color:#9b4b53!important}
+.week-card.completed{background:#edf7f0!important}
+.progress-card::before,.week-card::before{background:linear-gradient(90deg,#722f37,#a45a5a)!important}
+.section-title i{background:#f1dadd!important;color:#722f37!important;-webkit-text-fill-color:#722f37!important}
+.login-container{background:#fff7f7!important}
+.login-container::before{background:linear-gradient(90deg,#722f37,#a45a5a)!important}
+.btn:not(.btn-success):not(.btn-danger):not(.btn-info){background:linear-gradient(135deg,#722f37,#4a1c22)!important}
+.campus-course-nav{display:flex!important;justify-content:flex-end;align-items:center;width:100%;margin:-28px 0 28px}
+.vps-course-switch{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:5!important;flex-direction:row!important;align-items:center;gap:12px!important;width:auto!important;min-width:300px!important;padding:12px 16px!important;border:1px solid #d9aeb3!important;border-left:5px solid #722f37!important;border-radius:12px!important;background:#fff!important;box-shadow:0 6px 20px rgba(74,28,34,.14)!important}
+.vps-course-switch>span{font-size:11px!important;font-weight:850!important;color:#722f37!important;white-space:nowrap}
+.vps-course-switch select{display:block!important;visibility:visible!important;opacity:1!important;width:auto!important;max-width:none!important;min-width:180px!important;min-height:38px!important;padding:8px 12px!important;border:1px solid #d9aeb3!important;border-radius:8px!important;background:#f8e9eb!important;color:#4a1c22!important;font-size:13px!important;font-weight:800!important}
+@media(max-width:680px){.campus-course-nav{justify-content:stretch;margin:-18px 0 20px}.vps-course-switch{width:100%!important;min-width:0!important;flex-direction:column!important;align-items:stretch!important}.vps-course-switch select{width:100%!important;min-width:0!important}}
