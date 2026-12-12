@@ -9,7 +9,7 @@ function mount(){
  const install=makeButton('vps-install-app','＋ Instalar aplicación','vps-pwa-btn');
  const update=makeButton('vps-update-app','↻ Buscar actualizaciones','vps-pwa-btn vps-pwa-secondary');
  const status=document.createElement('span');status.className='vps-pwa-status';status.setAttribute('aria-live','polite');
- install.hidden=true;wrap.append(install,update,status);host.prepend(wrap);
+ install.hidden=false;wrap.append(install,update,status);host.prepend(wrap);
  install.addEventListener('click',async()=>{if(!deferred){status.textContent='Para instalar: usa “Añadir a pantalla de inicio” en el menú del navegador.';return;}deferred.prompt();const choice=await deferred.userChoice;status.textContent=choice?.outcome==='accepted'?'Aplicación instalada.':'Puedes instalarla cuando quieras.';deferred=null;install.hidden=true;});
  update.addEventListener('click',async()=>{update.disabled=true;status.textContent='Comprobando…';try{if(reg){await reg.update();if(reg.waiting){status.textContent='Actualización lista.';reg.waiting.postMessage({type:'SKIP_WAITING'});}else status.textContent='Ya tienes la versión más reciente.';}else status.textContent='Actualización automática activada.';}catch(e){status.textContent='No se pudo comprobar ahora. Inténtalo más tarde.';}finally{update.disabled=false;}});
 }
