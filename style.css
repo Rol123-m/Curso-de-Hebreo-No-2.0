@@ -2152,3 +2152,42 @@ body:has(.gp-shell) .gp-course-switch>span{font-size:9px;font-weight:850;letter-
 body:has(.gp-shell) .gp-course-switch select{appearance:none;min-height:36px;max-width:210px;border:0;border-radius:9px;padding:7px 34px 7px 12px;background:#54252d;color:#fff;font-size:12px;font-weight:750;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 body:has(.gp-shell) .gp-course-switch select:focus{outline:3px solid #c99c82;outline-offset:2px}
 @media(max-width:600px){body:has(.gp-shell) .gp-course-switch{width:100%;box-sizing:border-box;justify-content:space-between;margin:5px 0 0;padding:6px 7px 6px 11px}body:has(.gp-shell) .gp-course-switch select{flex:1;max-width:none}}
+
+
+/* Sistema visual Hebreo Bíblico · vino, pergamino y oro antiguo */
+body:has(.gp-shell),body:has(.gp-shell) .gp-shell{background:#f3eee8!important;color:#342b2d!important}
+body:has(.gp-shell) .gp-side{background:linear-gradient(165deg,#291820 0%,#43212d 48%,#612b3a 100%)!important;color:#f8f1e9!important;border-right:1px solid #744653!important;box-shadow:8px 0 28px #29182012}
+body:has(.gp-shell) .gp-brand{border-bottom:1px solid #ffffff20!important}
+body:has(.gp-shell) .gp-brand b{color:#fff8ef!important;letter-spacing:1.3px}
+body:has(.gp-shell) .gp-brand small,body:has(.gp-shell) .gp-user small{color:#d9c1bd!important}
+body:has(.gp-shell) .gp-user{border-bottom:1px solid #ffffff18!important}
+body:has(.gp-shell) .gp-avatar{background:linear-gradient(145deg,#d7b17b,#b77a67)!important;color:#38202a!important;box-shadow:0 4px 14px #120b1028}
+body:has(.gp-shell) .gp-nav button{color:#e9d9d4!important;border-radius:10px!important;transition:background .2s ease,color .2s ease}
+body:has(.gp-shell) .gp-nav button span{color:#d5a69e!important}
+body:has(.gp-shell) .gp-nav button.active{background:linear-gradient(100deg,#ffffff20,#ffffff08)!important;color:#fff!important;box-shadow:inset 3px 0 #d7b17b!important}
+body:has(.gp-shell) .gp-nav button.active span{color:#f0cf9d!important}
+body:has(.gp-shell) .gp-nav button:hover{background:#ffffff13!important;color:#fff!important}
+body:has(.gp-shell) .gp-greek-motto{color:#e1c397!important}
+body:has(.gp-shell) .gp-logout{border:1px solid #ffffff35!important;background:#ffffff0c!important;color:#fff8ef!important;border-radius:10px!important}
+body:has(.gp-shell) .gp-side-bottom>small{color:#cdb6b2!important}
+body:has(.gp-shell) .gp-main{background:#f3eee8!important}
+body:has(.gp-shell) .gp-top{background:#fbf8f3!important;border-bottom:1px solid #e5d9d0!important;box-shadow:0 5px 20px #43212d0a!important}
+body:has(.gp-shell) .gp-top h1{color:#512634!important}
+body:has(.gp-shell) .gp-top>div>small{color:#98716e!important;letter-spacing:1.2px}
+body:has(.gp-shell) .gp-live{background:#e8f0e8!important;color:#42694f!important;border:1px solid #d1e1d2!important}
+body:has(.gp-shell) .gp-content{background:#f3eee8!important}
+body:has(.gp-shell) .gp-hero{background:linear-gradient(118deg,#43212d 0%,#713747 68%,#8b4d51 100%)!important;color:#fffaf3!important;box-shadow:0 14px 32px #43212d24!important;border:1px solid #8a5960!important}
+body:has(.gp-shell) .gp-hero h2,body:has(.gp-shell) .gp-hero p,body:has(.gp-shell) .gp-hero small{color:#fff8ef!important}
+body:has(.gp-shell) .gp-hero-art{background:#ffffff12!important;border:1px solid #ffffff2b!important;color:#e5c28f!important}
+body:has(.gp-shell) .gp-card,body:has(.gp-shell) .gp-kpis>article,body:has(.gp-shell) .gp-unit,body:has(.gp-shell) .gp-notice{background:#fffcf8!important;border:1px solid #e7dbd2!important;box-shadow:0 5px 18px #43212d0c!important}
+body:has(.gp-shell) .gp-card h3,body:has(.gp-shell) .gp-kpis article b{color:#512634!important}
+body:has(.gp-shell) .gp-meter{background:#eadfd8!important}
+body:has(.gp-shell) .gp-meter i{background:linear-gradient(90deg,#713747,#c18a70)!important}
+body:has(.gp-shell) .gp-mobile-nav{background:#351d27!important;border-top:1px solid #704451!important}
+body:has(.gp-shell) .gp-mobile-nav button{color:#e8d8d3!important}
+body:has(.gp-shell) .gp-mobile-nav button.active{color:#e6c28d!important;background:#ffffff12!important}
+body:has(.gp-shell) .gp-course-switch{display:flex!important;align-items:center;gap:12px;margin-left:auto;padding:6px 7px 6px 13px;border:1px solid #e5d7cd;border-radius:14px;background:#fffdf9;box-shadow:0 5px 16px #43212d12;max-width:100%}
+body:has(.gp-shell) .gp-course-switch>span{font-size:9px;font-weight:800;letter-spacing:.11em;color:#98716e;white-space:nowrap}
+body:has(.gp-shell) .gp-course-switch select{appearance:none;min-height:38px;max-width:220px;border:0;border-radius:10px;padding:8px 38px 8px 14px;background-color:#512634;color:#fff8ef;font-size:12px;font-weight:750;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23e6c28d' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+body:has(.gp-shell) .gp-course-switch select:focus{outline:3px solid #d9b783;outline-offset:2px}
+@media(max-width:760px){body:has(.gp-shell) .gp-top{align-items:flex-start}body:has(.gp-shell) .gp-course-switch{width:100%;box-sizing:border-box;justify-content:space-between;margin:8px 0 0;padding:6px 7px 6px 12px}body:has(.gp-shell) .gp-course-switch select{flex:1;max-width:none;min-width:0}}
