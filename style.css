@@ -1909,3 +1909,89 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
 .gp-pwa-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.gp-pwa-install,.gp-pwa-update{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 13px;border:1px solid #d7e0ea;border-radius:10px;background:#173f68;color:#fff;font:700 11px 'Open Sans',sans-serif;white-space:nowrap;cursor:pointer}.gp-pwa-update{background:#fff;color:#173f68}.gp-pwa-actions button[hidden]{display:none!important}@media(max-width:760px){.gp-pwa-actions{gap:5px}.gp-pwa-install,.gp-pwa-update{min-height:38px;padding:8px 10px;font-size:10px}.gp-top{flex-wrap:wrap!important}.gp-pwa-actions{flex:1 1 100%;justify-content:flex-start}}
 
 .gp-offline::before{content:'Sin conexión · El contenido guardado puede seguir disponible; las funciones de cuenta necesitan internet.';position:fixed;z-index:120;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 13px;border-radius:10px;background:#6b4a13;color:#fff;font:600 11px/1.4 'Open Sans',sans-serif;box-shadow:0 5px 18px #0002;text-align:center}
+
+
+/* Lenguas Bíblicas · módulos y herramientas docentes */
+.gp-section-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 20px;padding:0 2px}
+.gp-section-intro>div{min-width:0}.gp-section-intro small,.gp-tab-intro small{display:block;color:#3b8584;font-size:9px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px}
+.gp-section-intro p{margin:0;color:#697b8d;font-size:13px;line-height:1.6}
+.gp-section-intro>b{flex:0 0 auto;color:#234c70;font-size:12px;background:#eaf1f7;border:1px solid #dce7f0;padding:8px 12px;border-radius:999px}
+.gp-units{display:grid;gap:12px;margin-top:16px}
+.gp-unit{border:1px solid #e1e8ef!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 12px rgba(17,43,70,.035)!important;overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.gp-unit:hover{border-color:#c7d6e3!important;box-shadow:0 8px 24px rgba(17,43,70,.07)!important}
+.gp-unit-head{display:grid!important;grid-template-columns:48px minmax(0,1fr) minmax(72px,110px) 24px!important;align-items:center!important;gap:14px!important;width:100%;min-height:88px;padding:16px 18px!important;text-align:left!important;background:#fff!important;border:0!important;color:#183a58!important;cursor:pointer}
+.gp-unit-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#edf3f8;color:#1a4c76;font-weight:800;font-size:14px}
+.gp-unit-title{min-width:0;display:grid;gap:5px}
+.gp-unit-title b{font-size:14px;font-weight:750;line-height:1.35;color:#1d3b56;overflow-wrap:anywhere}
+.gp-unit-title small{font-size:11px;color:#718297;line-height:1.45;overflow-wrap:anywhere}
+.gp-unit-progress{display:grid;gap:6px;text-align:right;font-size:11px;font-weight:800;color:#347f85}
+.gp-unit-progress i{display:block;height:6px;overflow:hidden;border-radius:999px;background:#edf1f5}
+.gp-unit-progress em{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#347f85,#68aaa0)}
+.gp-chevron{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1f5f8;color:#43627d;font-size:18px;font-weight:600}
+.gp-resource-list{padding:6px 18px 16px 80px;background:#fbfcfe;border-top:1px solid #edf1f5}
+.gp-resource{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto auto!important;align-items:center!important;gap:11px!important;padding:12px 0!important;border-bottom:1px solid #edf1f5!important}
+.gp-resource:last-of-type{border-bottom:0!important}
+.gp-resource-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf3f8;color:#315d80;font-size:15px}
+.gp-resource-info{display:grid;gap:3px;min-width:0}
+.gp-resource-info b{font-size:12px;font-weight:700;color:#29445d;overflow-wrap:anywhere}
+.gp-resource-info small{font-size:10px;color:#8190a0}
+.gp-resource button{min-height:36px!important;padding:7px 12px!important;font-size:11px!important}
+.gp-last{display:block;padding-top:10px;color:#8492a1;font-size:10px}
+.gp-tools-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin:16px 0}
+.gp-tool-card{min-width:0;padding:20px!important;border:1px solid #e1e8ef!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 14px rgba(17,43,70,.04)!important}
+.gp-tool-heading{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.gp-tool-heading>div{display:grid;gap:3px;min-width:0}
+.gp-tool-heading b{font-size:14px;color:#1d3d59}
+.gp-tool-heading small{font-size:11px;color:#78899a}
+.gp-tool-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:11px;background:#edf3f8;color:#1c557e;font-size:19px;font-weight:700}
+.gp-manage-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gp-manage-form label{display:grid;gap:6px;min-width:0;font-size:11px;font-weight:700;color:#465d73}
+.gp-manage-form label.wide,.gp-manage-form .wide{grid-column:1/-1}
+.gp-manage-form input,.gp-manage-form select,.gp-manage-form textarea{width:100%;min-width:0;min-height:42px;border:1px solid #dce4ec;border-radius:9px;background:#fff;padding:10px 12px;color:#203a52;font:400 13px/1.5 system-ui,sans-serif}
+.gp-manage-form textarea{resize:vertical}
+.gp-manage-form input:focus,.gp-manage-form select:focus,.gp-manage-form textarea:focus{outline:0;border-color:#6c9bb8;box-shadow:0 0 0 3px #2e6d961c}
+.gp-manage-form button{justify-self:start;min-height:42px;padding:10px 16px;border-radius:9px}
+.gp-inline-check{display:flex!important;align-items:center;gap:9px!important}
+.gp-inline-check input{width:17px;min-height:17px;accent-color:#214f76}
+.gp-manage-list{display:grid;gap:8px}
+.gp-manage-row,.gp-question-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #e7edf2;border-radius:11px;background:#fbfcfe}
+.gp-manage-row>span,.gp-question-item>div:first-child{display:grid;gap:4px;min-width:0}
+.gp-manage-row b,.gp-question-item b{font-size:12px;color:#29445d;overflow-wrap:anywhere}
+.gp-manage-row small,.gp-question-item small{font-size:10px;color:#7a8b9c}
+.gp-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.gp-row-actions button{min-height:35px;padding:7px 10px;font-size:10px}
+.gp-danger{border:1px solid #f0d8d8;border-radius:8px;background:#fff7f7;color:#a94a4a;font-weight:700;cursor:pointer}
+.gp-question-options{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gp-question-preview{grid-column:1/-1;display:grid;gap:7px;padding:14px;border:1px dashed #cbd9e5;border-radius:11px;background:#f7fafc}
+.gp-question-preview small{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#4a8293}
+.gp-question-preview b{font-size:13px;color:#29445d}
+.gp-question-preview p{margin:0;font-size:11px;color:#7c8b9a}
+.gp-question-bank{display:grid;gap:8px;margin-top:20px}
+.gp-question-bank h4{font-size:12px;color:#244866}
+.gp-question-item{align-items:flex-start}
+.gp-exam{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e9eef3}
+.gp-exam:last-child{border-bottom:0}
+.gp-exam>div{min-width:0}.gp-exam b{font-size:14px;color:#23425e}
+.gp-exam p{margin:4px 0;font-size:12px;color:#718196}
+.gp-exam small{font-size:10px;color:#8290a0}
+@media(max-width:760px){
+ .gp-section-intro{align-items:flex-start;flex-direction:column;gap:9px}
+ .gp-unit-head{grid-template-columns:40px minmax(0,1fr) 22px!important;gap:10px!important;min-height:76px;padding:12px!important}
+ .gp-unit-num{width:38px;height:38px;font-size:12px}
+ .gp-unit-progress{grid-column:2;grid-row:2;text-align:left;display:flex;align-items:center;gap:8px}
+ .gp-unit-progress i{flex:1;max-width:130px}
+ .gp-chevron{grid-column:3;grid-row:1/3}
+ .gp-resource-list{padding:6px 12px 14px!important}
+ .gp-resource{grid-template-columns:32px minmax(0,1fr) auto!important;gap:8px!important}
+ .gp-resource-icon{width:30px;height:30px}
+ .gp-resource button[data-complete]{grid-column:3;grid-row:2}
+ .gp-tools-grid{grid-template-columns:minmax(0,1fr)!important}
+ .gp-tool-card{padding:15px!important}
+ .gp-manage-form{grid-template-columns:minmax(0,1fr)!important}
+ .gp-question-options{grid-template-columns:minmax(0,1fr)!important}
+ .gp-manage-row,.gp-question-item{align-items:flex-start;flex-direction:column}
+ .gp-row-actions{width:100%}
+ .gp-row-actions button{flex:1}
+ .gp-exam{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:380px){.gp-unit-title b{font-size:12px}.gp-resource-info b{font-size:11px}.gp-resource button{padding:7px 9px!important}}
