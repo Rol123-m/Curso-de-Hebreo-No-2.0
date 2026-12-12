@@ -2040,3 +2040,11 @@ body{min-width:320px;overflow-x:clip;background:var(--campus-bg);color:var(--cam
 
 /* Navegación entre asignaturas del campus */
 .vps-course-switch{display:flex;flex-direction:column;gap:4px;min-width:160px;padding:7px 10px;border:1px solid #dce7e4;border-radius:12px;background:#fff}.vps-course-switch span{font-size:9px;font-weight:800;letter-spacing:.09em;color:#71827f}.vps-course-switch select{width:100%;max-width:190px;border:0;background:transparent;color:#243b3b;font-size:12px;font-weight:700;outline:none;cursor:pointer}.dashboard-header .user-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}@media(max-width:680px){.dashboard-header{align-items:stretch;gap:14px}.dashboard-header .user-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.vps-course-switch{width:100%;min-width:0}.vps-course-switch select{max-width:none}.dashboard-header .user-actions .btn{width:100%;justify-content:center}}
+
+/* Selector visible del campus y acento cromático por lengua */
+.vps-course-switch{display:flex!important;flex-direction:column;gap:5px;min-width:190px;padding:9px 12px;border:1px solid #e7c9cc;border-left:4px solid #8b343d;border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(20,40,60,.06)}
+.vps-course-switch>span{font-size:9px;font-weight:850;letter-spacing:.1em;color:#5c2028}
+.vps-course-switch select{display:block;width:100%;max-width:240px;min-height:28px;border:0!important;outline:0!important;background:#fbefef!important;color:#5c2028!important;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer}
+.vps-course-switch select:focus{box-shadow:0 0 0 3px #8b343d22!important}
+.dashboard-header .user-actions{align-items:center;gap:12px}
+@media(max-width:680px){.vps-course-switch{width:100%;min-width:0}.vps-course-switch select{max-width:none}}
